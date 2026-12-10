@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="ht"><head><meta name="robots" content="noindex"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TouPaTou — Rezève. Vwayaje. Tout kote.</title>
-<meta name="description" content="TouPaTou by HaitiBiznis: vòl, otèl, lwaye machin, eksperyans ak pake vwayaj. Yon platfòm. Tout rezèvasyon.">
+<title>TouPaTou AI — Chèche. Konpare. Ekonomize.</title>
+<meta name="description" content="TouPaTou by HaitiBiznis: Pale oswa Ekri pou jwenn pi bon pri a. Vòl, otèl, lwaye machin ak eksperyans. Chèche. Konpare. Ekonomize.">
 <meta name="theme-color" content="#0B1F5C">
-<meta property="og:title" content="TouPaTou by HaitiBiznis — Rezève. Vwayaje. Tout kote.">
-<meta property="og:description" content="Flights, hotels, car rentals, experiences and travel packages. One platform. Every reservation.">
-<meta property="og:image" content="https://haitibiznis.com/toupatou/assets/icon-512.png">
+<meta property="og:title" content="TouPaTou AI — Search. Compare. Save.">
+<meta property="og:description" content="Speak or type to find the best deals on flights, hotels, car rentals and experiences. Chèche. Konpare. Ekonomize.">
+<meta property="og:image" content="https://toupatou.global/assets/icon-512.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/icon-192.png">
 <link rel="manifest" href="../manifest.webmanifest">
@@ -960,7 +960,7 @@ footer b{color:#fff;font-size:1.05rem}footer .links{display:flex;flex-wrap:wrap;
   fetch(API + '/api/partners?site=toupatou').then(function (r) { return r.json(); }).then(function (d) {
     PARTNERS = (d && d.partners) || []; keep(); drawForm(); drawPartners();
   }).catch(function () {});
-  if ('serviceWorker' in navigator) { window.addEventListener('load', function () { void('preview: no service worker').catch(function () {}); }); }
+  if ('serviceWorker' in navigator) { window.addEventListener('load', function () { Promise.resolve().catch(function () {}); }); }
 })();
 </script>
 <script src="../msw-return.js" defer></script>
