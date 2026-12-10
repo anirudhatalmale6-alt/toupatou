@@ -93,6 +93,8 @@ html,body{overflow-x:hidden}
 .ai-opt.best{border-color:#12A150;background:#E7F7EE}
 .ai-note{font-size:.74rem;color:var(--muted);margin-top:8px;line-height:1.4}
 .alert-b{margin-top:12px;width:100%;border:0;background:linear-gradient(160deg,#FFD24D,var(--gold));color:#1A1300;border-radius:14px;padding:13px;font:inherit;font-weight:800;font-size:.95rem;cursor:pointer;box-shadow:0 10px 22px -14px rgba(160,110,0,.9)}
+.s6{display:block;margin-top:10px;border:1.5px solid #F3C7CF;background:#FFF5F7;color:#9C0F2B;border-radius:14px;padding:10px 12px;font-weight:800;font-size:.86rem;text-decoration:none}
+.s6 small{display:block;font-weight:600;color:#7A5560;font-size:.76rem;margin-top:2px}
 .sheet .fld{display:block;margin-top:10px}.sheet .fld span{display:block;font-size:.72rem;font-weight:800;color:var(--light);text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px}
 .sheet .fld input{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;font-size:1rem;box-sizing:border-box}
 .sheet .cons{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:.84rem;color:var(--text);line-height:1.4}.sheet .cons input{width:20px;height:20px;flex:none;margin:1px 0 0}
@@ -217,6 +219,7 @@ footer b{color:#fff;font-size:1.05rem}footer .links{display:flex;flex-wrap:wrap;
     <div id="form"></div>
     <button class="go" id="go"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span data-t="go">Chèche</span></button>
     <div class="via" id="via"></div>
+    <div id="s6"></div>
     <div id="cal" hidden></div>
   </section>
 
@@ -336,7 +339,9 @@ footer b{color:#fff;font-size:1.05rem}footer .links{display:flex;flex-wrap:wrap;
     aiFail: { ht: 'AI a pa disponib kounye a. Itilize rechèch la pi wo a.', en: 'The AI is not available right now. Use the search above.', fr: 'L’IA n’est pas disponible pour le moment. Utilisez la recherche ci-dessus.', es: 'La IA no está disponible ahora. Usa la búsqueda de arriba.', pt: 'A IA não está disponível agora. Use a busca acima.' },
     aiSlow: { ht: 'Twòp kesyon. Eseye ankò pita.', en: 'Too many questions. Try again later.', fr: 'Trop de questions. Réessayez plus tard.', es: 'Demasiadas preguntas. Inténtalo más tarde.', pt: 'Muitas perguntas. Tente mais tarde.' },
     aiOver: { ht: 'Pa gen pri nan bidjè sa a pou kounye a. Men pi bon mache nou jwenn:', en: 'Nothing within that budget right now. Here are the cheapest we found:', fr: 'Rien dans ce budget pour l’instant. Voici les moins chers trouvés :', es: 'Nada dentro de ese presupuesto ahora. Estos son los más baratos:', pt: 'Nada dentro desse orçamento agora. Estes são os mais baratos:' },
-    aiNoP: { ht: 'Nou poko gen pri pou wout sa a. Peze pou chèche pri jodi a.', en: 'No prices for this route yet. Tap to search today’s prices.', fr: 'Pas encore de prix pour ce trajet. Touchez pour chercher les prix du jour.', es: 'Aún no hay precios para esta ruta. Toca para buscar los de hoy.', pt: 'Ainda sem preços para esta rota. Toque para buscar os de hoje.' },
+    aiNoP: { ht: 'Peze pou wè vòl ak pri jodi a pou wout sa a.', en: 'Tap to see today’s flights and live prices for this route.', fr: 'Touchez pour voir les vols et les prix du jour sur ce trajet.', es: 'Toca para ver los vuelos y precios de hoy en esta ruta.', pt: 'Toque para ver os voos e preços de hoje nesta rota.' },
+    s6Cmp: { ht: 'Konpare tou sou sit Sunrise Airways (dirèk)', en: 'Also compare on Sunrise Airways (airline site)', fr: 'Comparer aussi sur Sunrise Airways (site de la compagnie)', es: 'Compara también en Sunrise Airways (sitio de la aerolínea)', pt: 'Compare também na Sunrise Airways (site da companhia)' },
+    s6Note: { ht: 'Pafwa konpayi a gen pri pi ba sou pwòp sit li.', en: 'Airlines sometimes sell cheaper fares on their own site.', fr: 'Les compagnies vendent parfois moins cher sur leur propre site.', es: 'A veces las aerolíneas venden más barato en su propio sitio.', pt: 'Às vezes a companhia vende mais barato no próprio site.' },
     aiNote: { ht: 'Pri "apati" dapre rechèch resan; rechèch la montre pri jodi a. AI a ka fè erè, tcheke detay yo.', en: '"From" prices seen in recent searches; the search shows today’s price. AI can make mistakes, check the details.', fr: 'Prix « dès » vus dans des recherches récentes ; la recherche affiche le prix du jour. L’IA peut se tromper, vérifiez.', es: 'Precios "desde" de búsquedas recientes; la búsqueda muestra el precio de hoy. La IA puede equivocarse, revisa.', pt: 'Preços "a partir de" de buscas recentes; a busca mostra o preço de hoje. A IA pode errar, confira.' },
     aiSearch: { ht: 'Chèche vòl sa a', en: 'Search this flight', fr: 'Chercher ce vol', es: 'Buscar este vuelo', pt: 'Buscar este voo' },
     aiHotels: { ht: 'Otèl nan', en: 'Hotels in', fr: 'Hôtels à', es: 'Hoteles en', pt: 'Hotéis em' },
@@ -477,6 +482,7 @@ footer b{color:#fff;font-size:1.05rem}footer .links{display:flex;flex-wrap:wrap;
     $('via').textContent = sv ? t('viaP').replace('{p}', sv.name) : '';
     document.querySelectorAll('#form [data-sug]').forEach(sugBind);
     ['fFrom', 'fTo'].forEach(function (id) { var e = $(id); if (e) e.addEventListener('change', function () { drawCal(); }); });
+    ['fEnd', 'fAdults'].forEach(function (id) { var e = $(id); if (e) e.addEventListener('change', drawS6); });
     var fs = $('fStart'); if (fs) fs.addEventListener('change', function () { if (val('fStart')) { CAL.month = val('fStart').slice(0, 7); drawCal(); } });
     setTimeout(drawCal, 0);
     var sw = $('swap'); if (sw) sw.onclick = function () { var a = $('fFrom'), b = $('fTo'), x = a.value; a.value = b.value; b.value = x; keep(); drawCal(); };
@@ -623,7 +629,13 @@ footer b{color:#fff;font-size:1.05rem}footer .links{display:flex;flex-wrap:wrap;
   function loc() { return { ht: 'fr-FR', fr: 'fr-FR', en: 'en-US', es: 'es-ES', pt: 'pt-BR' }[LANG] || 'en-US'; }
   function monthAdd(m, n) { var d = new Date(m + '-15T12:00:00Z'); d.setUTCMonth(d.getUTCMonth() + n); return d.toISOString().slice(0, 7); }
   function airLabel(c) { var a = AIRPORTS.filter(function (x) { return x.indexOf('(' + c + ')') >= 0; })[0]; return a || c; }
+  function drawS6() {
+    var el = $('s6'); if (!el) return;
+    var o = code(val('fFrom')), d = code(val('fTo'));
+    el.innerHTML = CUR === 'flights' ? s6Link(o, d, val('fStart'), (TRIP !== 'oneway') ? val('fEnd') : '', parseInt(val('fAdults'), 10) || 1) : '';
+  }
   function drawCal() {
+    drawS6();
     var box = $('cal'); if (!box) return;
     var o = code(val('fFrom')), d = code(val('fTo'));
     if (CUR !== 'flights' || !/^[A-Z]{3}$/.test(o) || !/^[A-Z]{3}$/.test(d) || o === d) { box.hidden = true; return; }
@@ -693,7 +705,7 @@ footer b{color:#fff;font-size:1.05rem}footer .links{display:flex;flex-wrap:wrap;
   /* ═══ TOUPATOU AI + PRICE ALERTS (10 Dec 2026, $10 milestone) ═══════════════════════════════════════════════
      AI: the sentence goes to our server; the model returns only the intent + a short reply, and the server attaches
      real "from" prices. Every card here just fills the normal search form - the customer still sees live prices. */
-  var AI = { prev: null, busy: false };
+  var AI = { prev: null, busy: false, hist: [] };
   function fillTrip(cat, o, d, date, endDate, where, travelers, quiet) {
     var P = store.get('tp_last', {});
     if (o) P.from = airLabel(o); if (d) P.to = airLabel(d); if (where) P.where = where;
@@ -716,9 +728,13 @@ footer b{color:#fff;font-size:1.05rem}footer .links{display:flex;flex-wrap:wrap;
   function askAi() {
     var q = String($('aiQ').value || '').trim(); if (!q || AI.busy) return; unlockAudio();
     AI.busy = true; $('aiGo').disabled = true; $('aiOut').innerHTML = '<div class="ai-msg">' + esc(t('aiWait')) + '</div>';
-    fetch(API + '/api/toupatou/ai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: q, lang: LANG, prev: AI.prev }) })
-      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, s: r.status, j: j }; }); })
-      .then(function (x) { if (!x.ok) throw x.s; AI.prev = x.j.intent; renderAi(x.j); })
+    var body = JSON.stringify({ message: q, lang: LANG, prev: AI.prev, history: AI.hist.slice(-4) });
+    /* slow connections (Jeffery 10 Dec): give up after 30 s and try once more before saying so */
+    function once() { var c = window.AbortController ? new AbortController() : null, tm = c ? setTimeout(function () { c.abort(); }, 30000) : 0;
+      return fetch(API + '/api/toupatou/ai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, signal: c ? c.signal : undefined })
+        .then(function (r) { clearTimeout(tm); return r.json().then(function (j) { return { ok: r.ok, s: r.status, j: j }; }); }, function (e) { clearTimeout(tm); throw 'net'; }); }
+    once().catch(function (e) { if (e === 'net') return once(); throw e; })
+      .then(function (x) { if (!x.ok) throw x.s; AI.prev = x.j.intent; AI.hist.push(q); if (AI.hist.length > 6) AI.hist.shift(); renderAi(x.j); })
       .catch(function (s) { $('aiOut').innerHTML = '<div class="ai-msg q">' + esc(t(s === 429 ? 'aiSlow' : 'aiFail')) + '</div>'; })
       .then(function () { AI.busy = false; $('aiGo').disabled = false; });
   }
@@ -747,11 +763,12 @@ footer b{color:#fff;font-size:1.05rem}footer .links{display:flex;flex-wrap:wrap;
       h += '<div class="ai-opts">' + (w.indexOf('hotels') >= 0 ? '<button type="button" class="ai-opt" data-k="h"><span><b>🏨 ' + esc(t('aiHotels') + ' ' + place) + '</b></span><span class="pr">›</span></button>' : '') +
         (w.indexOf('cars') >= 0 ? '<button type="button" class="ai-opt" data-k="c"><span><b>🚗 ' + esc(t('aiCars') + ' ' + place) + '</b></span><span class="pr">›</span></button>' : '') + '</div>';
     }
+    if (it.origin_iata && it.destination_iata) h += s6Link(it.origin_iata, it.destination_iata, it.depart_date || (opts[0] ? opts[0].date : ''), it.return_date || '', it.travelers);
     if (it.origin_iata && it.destination_iata) h += '<button type="button" class="alert-b" id="aiAl">' + esc(t('aiAlert')) + '</button>';
     if (opts.length) h += '<div class="ai-note">' + esc(t('aiNote')) + '</div>';
     /* Jeffery 10 Dec: "Automatically populate search fields based on the customer's voice or text request" */
     var filled = false;
-    if (it.origin_iata && it.destination_iata) { var d0 = opts[0] ? opts[0].date : (it.month ? it.month + '-01' : ''); fillTrip('flights', it.origin_iata, it.destination_iata, d0, (d0 && back) ? plus(d0, back) : '', '', it.travelers, true); filled = true; }
+    if (it.origin_iata && it.destination_iata) { var d0 = opts[0] ? opts[0].date : (it.depart_date || (it.month ? it.month + '-01' : '')); fillTrip('flights', it.origin_iata, it.destination_iata, d0, it.return_date || ((d0 && back) ? plus(d0, back) : ''), '', it.travelers, true); filled = true; }
     else if (place && w.indexOf('hotels') >= 0) { fillTrip('hotels', '', '', '', '', place, it.travelers, true); filled = true; }
     if (filled) h += '<div class="ai-note">' + esc(t('aiFilled')) + '</div>';
     $('aiOut').innerHTML = h;
@@ -861,6 +878,26 @@ footer b{color:#fff;font-size:1.05rem}footer .links{display:flex;flex-wrap:wrap;
       };
     }).catch(function () {});
   }
+  /* Phones: open the provider in THIS tab, so the phone's Back button returns to TouPaTou (a new tab has no way back).
+     The form is saved (tp_last), so it is all still filled in on return. Computers keep a new tab. */
+  function openUrl(url) {
+    if (window.__tpNav) return window.__tpNav(url);
+    var phone = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || window.innerWidth < 760;
+    if (phone) location.href = url; else window.open(url, '_blank', 'noopener');
+  }
+  /* Sunrise Airways sells some Haiti routes cheaper on its own site than through agencies (Jeffery 10 Dec:
+     CAP-MIA $319.28 direct vs $354-369 via agencies). No public price feed, so we link the same search there. */
+  var S6 = ['CAP','CYA','PAP','ANU','BON','AUA','NAS','BGI','SAB','EUX','EIS','HAV','CUR','DOM','STI','SDQ','PUJ','JBQ','GND','PTP','GEO','KIN','MBJ','FDF','MNI','SJU','SBH','SFG','SXM','SVD','NEV','SKB','UVF','SLU','POS','PLS','FLL','BOS','JFK','MIA','MCO','PBI'];
+  function s6Url(o, d, start, end, adults) {
+    if (S6.indexOf(o) < 0 || S6.indexOf(d) < 0 || o === d) return '';
+    if (['CAP','CYA','PAP'].indexOf(o) < 0 && ['CAP','CYA','PAP'].indexOf(d) < 0) return '';
+    var dd = function (x) { return x.slice(8, 10) + '.' + x.slice(5, 7) + '.' + x.slice(0, 4); }, st = start || plus(today(0), 7);
+    return 'https://book.sunriseairways.net/ibe/availability?' + qs({ tripType: end ? 'ROUND_TRIP' : 'ONE_WAY', depPort: o, arrPort: d, departureDate: dd(st), returnDate: end ? dd(end) : '', adult: adults || 1, child: 0, infant: 0, lang: LANG === 'fr' || LANG === 'ht' ? 'fr' : (LANG === 'es' ? 'es' : 'en') });
+  }
+  function s6Link(o, d, start, end, adults) {
+    var u = s6Url(o, d, start, end, adults); if (!u) return '';
+    return '<a class="s6" href="' + esc(u) + '" target="_blank" rel="noopener" data-s6="1">✈︎ ' + esc(t('s6Cmp')) + ' ↗<small>' + esc(t('s6Note')) + '</small></a>';
+  }
   /* open the provider's search. Synchronous window.open in the tap (phones block pop-ups opened later). */
   $('go').onclick = function () {
     keep();
@@ -878,7 +915,7 @@ footer b{color:#fff;font-size:1.05rem}footer .links{display:flex;flex-wrap:wrap;
       var tq = { from: q.fromC || from, to: q.toC || to, where: where, start: q.start, end: q.end, adults: q.adults || '1' };
       url = sv.tpl.replace(/\{(from|to|where|start|end|adults)\}/g, function (_, k) { return encodeURIComponent(tq[k] || ''); }); pkey = sv.p.key; cat = sv.cat;
     }
-    window.open(url, '_blank', 'noopener');
+    openUrl(url);
     beacon(pkey, cat);
     var dest = CUR === 'flights' ? (q.fromC + ' → ' + q.toC) : (q.place || q.whereC);
     var summary = dest + (q.start ? ' · ' + q.start : '') + (q.end && (CUR !== 'flights' || q.round) ? ' → ' + q.end : '');
