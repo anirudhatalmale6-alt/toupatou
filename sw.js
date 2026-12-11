@@ -1,7 +1,7 @@
 /* TouPaTou app - pages network first (prices/partners are never shown from an old copy when online), pictures cached.
    Nothing from another site is cached (partners' links, the API). */
-const CACHE = 'tp-v3';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'assets/toupatou-logo-dark-h200.webp', 'assets/icon-192.png', 'assets/hero.webp'];
+const CACHE = 'tp-v4';
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'assets/toupatou-logo-v3.webp', 'assets/icon-192.png', 'assets/hero.webp'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k))))); self.clients.claim(); });
 self.addEventListener('fetch', (e) => {
