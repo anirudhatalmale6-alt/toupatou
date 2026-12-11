@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TouPaTou Luxury — Proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--mid:#0A1230;--ink:#05070F;--gold:#C9A96E;--gold2:#E8D3A2;--line:rgba(201,169,110,.28);--txt:#E9E4D8;--mut:#A9A28F;--blue:#0A8CFF;--red:#D21034;--ok:#4ADE80;--warn:#FBBF24}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink)}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:radial-gradient(140% 1600px at 50% 0%,#14204D 0%,var(--mid) 45%,var(--ink) 100%) no-repeat,var(--ink);color:var(--txt);line-height:1.6;font-size:15px}
+.w{max-width:860px;margin:0 auto;padding:22px 18px 70px}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;color:var(--gold2);letter-spacing:.01em}
+h1{font-size:2.3rem;line-height:1.1}h2{font-size:1.75rem;margin:38px 0 10px;padding-top:14px;border-top:1px solid var(--line)}h3{font-size:1.3rem;margin:20px 0 6px}
+p{margin:8px 0}small,.mut{color:var(--mut)}
+.kick{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:800}
+.slog{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.35rem;color:var(--gold)}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+ul,ol{padding-left:20px;margin:6px 0}li{margin:4px 0}
+b,strong{color:#fff}
+.tbl{width:100%;border-collapse:collapse;font-size:.84rem;margin:8px 0}
+.tbl th{text-align:left;color:var(--gold);font-weight:800;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:8px 6px;border-bottom:1px solid var(--line)}
+.tbl td{padding:9px 6px;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tag{display:inline-block;font-size:.68rem;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.t-live{background:rgba(74,222,128,.15);color:var(--ok)}.t-apply{background:rgba(251,191,36,.14);color:var(--warn)}.t-none{background:rgba(255,255,255,.08);color:var(--mut)}.t-unv{background:rgba(210,16,52,.18);color:#FF8DA1}
+.price{font-family:'Cormorant Garamond',serif;font-size:1.9rem;color:var(--gold2);font-weight:700}
+/* phone mock */
+.mocks{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.ph{width:270px;border-radius:30px;border:6px solid #000;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5);font-size:11px}
+.ph .hd{padding:10px 12px;display:flex;justify-content:center}
+.ph .sw{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 12px 10px}
+.ph .sw span{border-radius:10px;padding:8px;text-align:center;font-weight:800}
+.ph .hero{margin:0 10px;border-radius:16px;padding:12px}
+.ph .q{background:#fff;color:#555;border-radius:10px;padding:8px;margin-top:8px;display:flex;justify-content:space-between;align-items:center}
+.ph .mic{width:26px;height:26px;border-radius:50%;display:inline-block}
+.ph .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px}
+.ph .cats div{border-radius:10px;padding:7px 2px;text-align:center;font-weight:700;font-size:9.5px;line-height:1.2}
+.travel{background:linear-gradient(180deg,#16348F,#0B1F5C 40%,#F4F7FB 40%)}
+.travel .sw .on{background:#00209F;color:#fff}.travel .sw .off{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.travel .hero{background:linear-gradient(160deg,#0B3FB0,#0B1F5C);color:#fff}
+.travel .cats div{background:#fff;color:#0B1F5C;border:1px solid #E3E8F2}
+.lux{background:linear-gradient(180deg,#05070F,#0A1230 45%,#05070F)}
+.lux .sw .on{background:linear-gradient(135deg,#E8D3A2,#C9A96E);color:#05070F}.lux .sw .off{background:rgba(255,255,255,.06);color:#bbb;border:1px solid rgba(255,255,255,.12)}
+.lux .hero{background:linear-gradient(180deg,rgba(5,7,15,.82) 0%,rgba(5,7,15,.45) 55%,rgba(10,18,48,.85) 100%),url('https://images.unsplash.com/photo-1540962351504-03099e0a754b?w=600&q=60') center/cover;color:#F5EEDC;border:1px solid rgba(201,169,110,.4)}
+.lux .hero .t{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:700;color:#F5EEDC;line-height:1.1}
+.lux .cats div{background:rgba(255,255,255,.04);color:#E8D3A2;border:1px solid rgba(201,169,110,.3)}
+.lux .cats div.soon{color:#777;border-style:dashed}
+.chat{font-size:.88rem}.chat .u,.chat .a{border-radius:14px;padding:10px 12px;margin:8px 0;max-width:92%}
+.chat .u{background:#fff;color:#111;margin-left:auto}.chat .a{background:rgba(201,169,110,.12);border:1px solid var(--line)}
+.opt{display:block;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:6px 0;background:rgba(0,0,0,.25)}
+.foot{margin-top:40px;font-size:.8rem;color:var(--mut);text-align:center}
+</style></head><body><div class="w">
+
+<div class="kick">TouPaTou by HaitiBiznis · Proposal · 11 December 2026</div>
+<h1>TouPaTou Luxury</h1>
+<div class="slog">Travel Beyond Ordinary.</div>
+<p class="mut">AI: Your Personal Luxury Concierge. Built into toupatou.global, not as a separate website. Nothing in this proposal has been built yet: it starts only when you approve it.</p>
+
+<div class="card">
+<h3 style="margin-top:0">In one minute</h3>
+<ol>
+<li><b>One site, two modes.</b> A <b>Travel / Luxury</b> switch under the logo. Travel keeps blue, red and white. Luxury becomes midnight navy, black and champagne gold, with premium photography.</li>
+<li><b>One AI, two personalities.</b> The same TouPaTou AI, voice and 5 languages. It recognises a luxury request ("private jet", "yacht", "villa with a chef"…) and <b>switches to Luxury by itself</b>.</li>
+<li><b>Several providers per category, never just one.</b> VOMOS is our first partner (approved). I found <b>verified, no-upfront-fee partners</b> for jets, yachts, exotic cars, villas, luxury hotels and VIP experiences, so the concierge compares rather than depends.</li>
+<li><b>Everything runs from Jennifer's console.</b> Each luxury partner is switched on or off there. A category card becomes live the moment a partner is active, and stays clearly marked "Coming soon" until then. No decorative buttons.</li>
+<li><b>Two small phases</b> (section 9). The provider connections that are only links are free, through the console.</li>
+</ol>
+</div>
+
+<h2>1. The customer experience</h2>
+<div class="mocks">
+ <div class="ph travel">
+  <div class="hd"><img src="../assets/toupatou-logo-v3.webp" alt="" style="height:54px"></div>
+  <div class="sw"><span class="on">✈ Travel</span><span class="off">◆ Luxury</span></div>
+  <div class="hero"><b style="font-size:12px">Speak or type to find the best deals.</b><div class="q">Miami next month, $350… <span class="mic" style="background:#0A8CFF"></span></div></div>
+  <div class="cats"><div>✈<br>Flights</div><div>🛏<br>Hotels</div><div>🚗<br>Cars</div><div>🌴<br>Experiences</div></div>
+ </div>
+ <div class="ph lux">
+  <div class="hd"><img src="../assets/toupatou-logo-v3.webp" alt="" style="height:54px"></div>
+  <div class="sw"><span class="off">✈ Travel</span><span class="on">◆ Luxury</span></div>
+  <div class="hero"><div style="font-size:9px;letter-spacing:.2em;color:#C9A96E;font-weight:800">YOUR PERSONAL LUXURY CONCIERGE</div><div class="t">Travel Beyond Ordinary.</div><div class="q">A jet to Cap-Haïtien Friday, 6 of us… <span class="mic" style="background:linear-gradient(135deg,#E8D3A2,#C9A96E)"></span></div></div>
+  <div class="cats"><div>✈<br>Private Jets</div><div>🚁<br>Helicopters</div><div>🏎<br>Exotic Cars</div><div>🏝<br>Villas</div><div>🛥<br>Yachts</div><div class="soon">🏛<br>Real Estate<br><i>soon</i></div><div>🎟<br>VIP</div><div>🤵<br>Concierge</div></div>
+ </div>
+</div>
+<p class="mut" style="text-align:center">Illustration only: the real design follows your brand, in the 5 languages, on phone and computer.</p>
+
+<h3>How a luxury request flows</h3>
+<div class="card chat">
+ <div class="u">🎤 "Mwen bezwen yon jèt prive Miami → Okap vandredi, 6 moun."</div>
+ <div class="a">◆ <i>The page switches to Luxury by itself.</i><br>"Avèk plezi. Pou 6 moun Miami → Cap-Haïtien vandredi, men 3 fason pou jwenn pi bon pri a:"
+  <span class="opt">✈ <b>VOMOS</b> · instant jet quote · <small>opens VOMOS with your route, under our affiliate code</small></span>
+  <span class="opt">✈ <b>Second jet partner</b> (e.g. Jets &amp; Partners) · <small>comparison quote</small></span>
+  <span class="opt">⚡ <b>Empty legs</b> near your dates · <small>up to much cheaper, flexible days</small></span>
+  <span class="opt">🤵 <b>Let our concierge handle it</b> · <small>we contact you on WhatsApp or email (only with your OK)</small></span>
+ </div>
+ <p class="mut" style="font-size:.8rem">The AI never invents a price or an availability. Luxury prices are always quotes from the provider, and the AI says so. It asks only what is needed (route, date, passengers, budget, special requests), in the customer's language, by voice or text.</p>
+</div>
+
+<h3>The 8 categories</h3>
+<div class="scroll"><table class="tbl">
+<tr><th>Category</th><th>At launch</th><th>Providers (first)</th></tr>
+<tr><td>✈ Private Jets</td><td><span class="tag t-live">Live with VOMOS</span></td><td>VOMOS (jets, instant quote, empty legs, jet card) + Jets &amp; Partners / Airacer when approved</td></tr>
+<tr><td>🚁 Helicopters</td><td><span class="tag t-apply">Live once joined</span></td><td>Helicopter tours via GetYourGuide/Viator (join them inside Travelpayouts, no fee). Charter/transfer partner still to find. VOMOS: to confirm</td></tr>
+<tr><td>🏎 Exotic Cars</td><td><span class="tag t-live">Live with VOMOS</span></td><td>VOMOS luxury cars + chauffeur · Sunset Exotics (Miami) · VIPCars (worldwide, API)</td></tr>
+<tr><td>🏝 Luxury Villas</td><td><span class="tag t-live">Live with VOMOS</span></td><td>VOMOS home rentals · onefinestay (Caribbean) · Villanovo</td></tr>
+<tr><td>🛥 Yachts</td><td><span class="tag t-live">Live with VOMOS</span></td><td>VOMOS yacht charters · Boatbookings (Bahamas, worldwide) · Sunset Exotics (Miami)</td></tr>
+<tr><td>🏛 Luxury Real Estate</td><td><span class="tag t-none">Coming soon</span></td><td>Kay Diaspora (your platform) + direct broker partnerships (see section 6)</td></tr>
+<tr><td>🎟 VIP Experiences</td><td><span class="tag t-apply">Live once joined</span></td><td>GetYourGuide, Viator, Tiqets, Ticketmaster (join inside Travelpayouts, no fee) · StubHub (API) when approved</td></tr>
+<tr><td>🤵 Personal Concierge</td><td><span class="tag t-live">Live</span></td><td>The AI + your team (Jennifer): requests the partners can't cover go to a human, with the customer's consent</td></tr>
+</table></div>
+
+<h2>2. VOMOS: what one partnership gives us</h2>
+<p>I checked VOMOS's site and tracking directly (11 Dec).</p>
+<div class="card">
+<b>✅ Category deep links: yes.</b> Your code works on <b>any</b> VOMOS page, so every card opens the right page under your account:
+<div class="scroll"><table class="tbl">
+<tr><th>TouPaTou Luxury</th><th>VOMOS page (with your code)</th></tr>
+<tr><td>Private Jets</td><td>vomos.com/private-jet-charter/?aff=2409</td></tr>
+<tr><td>Jet instant quote</td><td>vomos.com/instant-quote/?aff=2409</td></tr>
+<tr><td>Empty legs</td><td>vomos.com/empty-leg-specials/?aff=2409</td></tr>
+<tr><td>Jet card</td><td>vomos.com/jet-card-program/?aff=2409</td></tr>
+<tr><td>Yachts</td><td>vomos.com/yacht-charters/?aff=2409</td></tr>
+<tr><td>Villas / homes</td><td>vomos.com/home-rentals/?aff=2409</td></tr>
+<tr><td>Exotic cars</td><td>vomos.com/luxury-car-rentals/?aff=2409</td></tr>
+<tr><td>Chauffeur</td><td>vomos.com/chauffeur-services/?aff=2409</td></tr>
+</table></div>
+<b>✅ Source tracking: yes.</b> Their affiliate system (AffiliateWP) also records a <b>campaign</b> tag, so each link says where the customer came from (<i>toupatou-ai</i>, <i>lux-jets</i>, <i>lux-yachts</i>…). You can then see in your VOMOS dashboard which part of TouPaTou earns.
+</div>
+<div class="card">
+<b>⚠️ Limits to know</b>
+<ul>
+<li><b>The cookie lasts only 1 day.</b> The customer must send the quote request on VOMOS within 24 hours of clicking, or the referral may not be credited. The AI will tell customers to request the quote right away.</li>
+<li><b>A referral is recorded when the customer submits a VOMOS quote form</b>, and paid on completed bookings at your agreement's rate (not public).</li>
+<li><b>No public API, widget or white label.</b> Their jet quote engine (Charter Index) and empty-leg board (FlyEasy) run on VOMOS's own accounts. Embedding them under your code needs VOMOS's permission.</li>
+<li><b>Not covered by VOMOS:</b> real estate and luxury hotels. Helicopters and "curated experiences / VIP events" are mentioned on their affiliate page, but there's no page to link to.</li>
+</ul>
+</div>
+<div class="card">
+<b>📨 Questions for your VOMOS affiliate manager</b> (each one can unlock more)
+<ol>
+<li>Commission rate per category (jets, yachts, villas, cars, chauffeur).</li>
+<li>Can the 1-day cookie be extended to 30–60 days for TouPaTou?</li>
+<li>Can we send them <b>qualified requests directly</b> (route, date, passengers, contact, with the customer's consent) by email or API, credited to affiliate 2409? Then the customer never types twice.</li>
+<li>Can they give us an <b>empty-legs feed</b> or the FlyEasy empty-leg widget tagged with our affiliate ID?</li>
+<li>Do they handle helicopters and VIP experiences, and what is their coverage for Haiti and the Caribbean?</li>
+<li>Can we use their photos and logo on TouPaTou?</li>
+</ol>
+</div>
+
+<h2>3. Partners for each category</h2>
+<p class="mut">Each was checked on the partner's own page this session unless marked <span class="tag t-unv">unverified</span>. "No fee" = no upfront fee stated, or free to join. You apply. Once approved, the link goes into the console. Nothing to build per link partner.</p>
+
+<h3>✈ Private jets</h3>
+<div class="scroll"><table class="tbl"><tr><th>Partner</th><th>Pays</th><th>Fee</th><th>Integration</th></tr>
+<tr><td><b>VOMOS</b> <span class="tag t-live">approved</span></td><td>Per your agreement</td><td>None</td><td>Deep links + campaign tags</td></tr>
+<tr><td><b>Jets &amp; Partners</b></td><td>"50/50" revenue share</td><td>"No upfront fees" (stated)</td><td>Tracking links, creatives</td></tr>
+<tr><td><b>Airacer</b></td><td>10% / 20% / 30% of net profit by monthly volume; repeat bookings 12 months</td><td>Not stated</td><td>Links, banners, <b>widgets</b>; empty legs</td></tr>
+<tr><td>Jettly</td><td>"Up to 20%"</td><td>Not stated</td><td>Dashboard</td></tr>
+<tr><td class="mut">Villiers</td><td class="mut">30% profit share</td><td class="mut">Refundable deposit</td><td class="mut">API + MCP (on hold, your choice)</td></tr>
+</table></div>
+
+<h3>🚁 Helicopters</h3>
+<div class="scroll"><table class="tbl"><tr><th>Partner</th><th>Pays</th><th>Fee</th><th>Integration</th></tr>
+<tr><td><b>GetYourGuide / Viator</b> helicopter tours <span class="tag t-apply">join in Travelpayouts</span></td><td>8%, 30–31 day cookie</td><td>None</td><td>Widgets, deep links</td></tr>
+<tr><td>Maverick Helicopters</td><td>Not stated</td><td>Not stated</td><td><b>API on request</b>; Las Vegas, Grand Canyon, California, Maui only</td></tr>
+</table></div>
+<p class="mut">Honest gap: no helicopter <i>charter / transfer</i> affiliate with a no-fee program found yet (Blade has only a customer referral credit). Ask VOMOS (question 5). A local Haitian helicopter operator can join through the operator system we discussed (no commission network needed).</p>
+
+<h3>🛥 Yachts</h3>
+<div class="scroll"><table class="tbl"><tr><th>Partner</th><th>Pays</th><th>Fee</th><th>Integration</th></tr>
+<tr><td><b>VOMOS</b> <span class="tag t-live">approved</span></td><td>Per agreement</td><td>None</td><td>Deep link</td></tr>
+<tr><td><b>Boatbookings</b></td><td>20% of their broker commission (rises with volume), 10% on returning clients, 30-day cookie</td><td>"No risk or cost"</td><td>Deep links, enquiry forms; Bahamas/Exumas + worldwide</td></tr>
+<tr><td><b>Sunset Exotics Miami</b></td><td>20% of the rental, 30-day cookie</td><td>Not stated</td><td>Link; yachts + cars + villas in Miami</td></tr>
+<tr><td>Caicos Luxury Charters</td><td>Not stated</td><td>Not stated</td><td>Turks &amp; Caicos, USVI, Key West</td></tr>
+<tr><td>Getmyboat <span class="tag t-unv">unverified</span></td><td>$50 per booking (press)</td><td>—</td><td>Affiliate page currently 404</td></tr>
+</table></div>
+
+<h3>🏎 Exotic cars</h3>
+<div class="scroll"><table class="tbl"><tr><th>Partner</th><th>Pays</th><th>Fee</th><th>Integration</th></tr>
+<tr><td><b>VOMOS</b> <span class="tag t-live">approved</span></td><td>Per agreement</td><td>None</td><td>Deep link (cars + chauffeur)</td></tr>
+<tr><td><b>Sunset Exotics Miami</b></td><td>20%, 30-day cookie</td><td>Not stated</td><td>Link</td></tr>
+<tr><td><b>VIPCars</b></td><td>"Up to 75%" (of their margin)</td><td>"No registration fee"</td><td><b>API on request, booking engine you can embed, deep links</b>; 160+ countries</td></tr>
+<tr><td>mph club (Miami)</td><td>Not stated</td><td>Not stated; wants established sites</td><td>Code / form</td></tr>
+<tr><td>DiscoverCars <span class="tag t-apply">join in Travelpayouts</span></td><td>56% of their revenue, 365-day cookie</td><td>None</td><td>Premium car classes</td></tr>
+</table></div>
+
+<h3>🏝 Luxury villas</h3>
+<div class="scroll"><table class="tbl"><tr><th>Partner</th><th>Pays</th><th>Fee</th><th>Integration</th></tr>
+<tr><td><b>VOMOS</b> <span class="tag t-live">approved</span></td><td>Per agreement</td><td>None</td><td>Deep link</td></tr>
+<tr><td><b>onefinestay</b> (Rakuten)</td><td>"Up to 5%", special rates for Caribbean villas</td><td>Join Rakuten (free)</td><td>Links, banners, content; <b>Caribbean</b></td></tr>
+<tr><td><b>Villanovo</b></td><td>5%, 45-day tracking (their average rental is €6,000)</td><td>"Free registration"</td><td>Link</td></tr>
+<tr><td>Top Villas (Awin)</td><td>From 3%, 30-day cookie</td><td>Only blogs/magazines accepted</td><td>Deep links; 18,000 villas</td></tr>
+<tr><td>Vrbo <span class="tag t-apply">join in Travelpayouts</span></td><td>1.8%</td><td>None</td><td>Travelpayouts</td></tr>
+</table></div>
+
+<h3>🏨 Luxury hotels</h3>
+<div class="scroll"><table class="tbl"><tr><th>Partner</th><th>Pays</th><th>Fee</th><th>Integration</th></tr>
+<tr><td><b>LiteAPI (Nuitee)</b></td><td><b>You set your own margin</b>, paid weekly after check-in</td><td>Free</td><td><b>White-label hotel booking on our own domain + full API</b></td></tr>
+<tr><td><b>CheapCaribbean</b> (CJ)</td><td>Rate via CJ; 30-day cookie; average order $2,154</td><td>Application</td><td>Caribbean all-inclusive packages</td></tr>
+<tr><td>Expedia (connected) · Booking / Trip.com <span class="tag t-apply">join in Travelpayouts</span></td><td>1.35–5.5%</td><td>None</td><td>Expedia hotels already on TouPaTou</td></tr>
+</table></div>
+
+<h3>🎟 VIP experiences</h3>
+<div class="scroll"><table class="tbl"><tr><th>Partner</th><th>Pays</th><th>Fee</th><th>Integration</th></tr>
+<tr><td><b>GetYourGuide, Viator, Tiqets, Ticketmaster</b> <span class="tag t-apply">join in Travelpayouts</span></td><td>GYG/Viator 8%; Ticketmaster up to 4.15%</td><td>None</td><td>Widgets, deep links (private tours, VIP access, shows)</td></tr>
+<tr><td><b>StubHub / viagogo</b> (Partnerize)</td><td>Not stated on page (30-day cookie)</td><td>Free</td><td><b>Full API</b> after approval: concerts, sports, F1…</td></tr>
+</table></div>
+
+<h2>4. Three levels of integration</h2>
+<div class="card">
+<ol>
+<li><b>Links (free, no code per partner).</b> The partner's link and its category go into Jennifer's console, and the card goes live. VOMOS, Jets &amp; Partners, Boatbookings, Sunset Exotics, onefinestay, Villanovo, CheapCaribbean.</li>
+<li><b>Widgets.</b> The partner's own search box inside TouPaTou Luxury: Airacer, VIPCars booking engine, Travelpayouts widgets.</li>
+<li><b>APIs (real results inside TouPaTou).</b> LiteAPI hotels, VIPCars, StubHub, Impact catalogs. Quoted one by one, only once a partner approves you.</li>
+</ol>
+</div>
+
+<h2>5. The AI concierge</h2>
+<ul>
+<li><b>Detects the tier and the category</b> in any of the 5 languages: "jet", "jèt prive", "yacht", "villa avec chef", "Lamborghini à Miami" → Luxury + category. It <b>switches the page to Luxury</b> and answers as "Your Personal Luxury Concierge".</li>
+<li><b>Understands premium details:</b> passengers, pets, luggage, chef, crew, dates, flexible days, budget.</li>
+<li><b>Compares providers:</b> it shows every active partner for that category (from the console), never just one, and clearly labels what is a quote and what is an estimate.</li>
+<li><b>Empty legs and cheaper alternatives:</b> when the customer is flexible, it suggests empty legs and nearby airports (as it already does for regular flights).</li>
+<li><b>Hand-off to a human:</b> "Let our concierge handle it" sends the request to Jennifer's console and by email, <b>only with the customer's consent</b>. Your team then follows up (and books through the partner links, so you're still credited).</li>
+<li><b>Voice:</b> same microphone, same spoken answers (Kreyòl included).</li>
+<li><b>Never invents prices or availability.</b> No luxury partner gives instant prices today. Prices come from their quotes.</li>
+</ul>
+
+<h2>6. Real estate and Kay Diaspora</h2>
+<p>No affiliate program for luxury real estate meets the "no upfront fee" rule. In the US, referral fees generally go only to licensed agents, so public programs barely exist (the only real one found charges a $49 enrollment fee).</p>
+<p><b>Recommended:</b> the card shows "Coming soon" at launch. Then two routes:</p>
+<ol>
+<li><b>Kay Diaspora</b> listings inside TouPaTou Luxury (needs its listings feed or API), with enquiries going to Kay Diaspora.</li>
+<li><b>Direct deals with Caribbean / Florida brokerages</b>: paid listings or a lead fee, signed by you. The AI qualifies buyers (budget, area, timing), and the console sends the lead.</li>
+</ol>
+
+<h2>7. Jennifer's console</h2>
+<ul>
+<li>Luxury partners live in the <b>same partner list</b> as Expedia and the others, with a "Luxury" tier and one link per category (for example VOMOS: 7 links).</li>
+<li><b>On / off per partner.</b> A category card shows "Coming soon" automatically until at least one of its partners is on.</li>
+<li><b>Click counts</b> per partner and category (already recorded today), plus the campaign tag on every link, to match your affiliate dashboards.</li>
+<li><b>Concierge requests</b> (with consent) listed in the console, with status: new / contacted / booked.</li>
+<li>Later, with the Impact audit: Impact programs, promo codes and commissions shown in the same console.</li>
+</ul>
+
+<h2>8. Revenue opportunities</h2>
+<div class="card">
+<ul>
+<li><b>Very high order values.</b> One private-jet charter is tens of thousands of dollars (Villiers' public estimate for Miami → Port-au-Prince, 4 passengers, was $22,600–30,100 for a midsize jet), and a villa week averages €6,000 at Villanovo. A handful of bookings can earn more than thousands of flight clicks.</li>
+<li><b>Repeat commission.</b> Airacer credits repeat bookings for 12 months, Boatbookings pays 10% on returning clients, and many jet programs pay on the client's future flights.</li>
+<li><b>Your own margin on hotels</b> with LiteAPI, instead of a fixed affiliate percentage.</li>
+<li><b>A concierge service fee</b> (optional, your decision) for handled requests: planning, multi-provider trips, events.</li>
+<li><b>Real-estate leads</b> sold to brokerages, and Kay Diaspora.</li>
+</ul>
+<p class="mut" style="font-size:.82rem">Example with published numbers only: Villanovo pays 5% and says its average rental is €6,000, so about €300 per booking. Jet and yacht programs pay a share of the provider's margin, which they don't publish, so I don't estimate those.</p>
+</div>
+
+<h2>9. Phases and price</h2>
+<div class="card">
+<h3 style="margin-top:0">Phase 1: TouPaTou Luxury mode <span class="price" style="float:right">$20</span></h3>
+<ul>
+<li>Travel / Luxury switch under the logo; full Luxury design (midnight navy, black, champagne gold), premium licensed photography, "Travel Beyond Ordinary."</li>
+<li>The 8 category cards with a short request form each (route/destination, dates, guests), which open the active partner(s) under your affiliate codes with campaign tags. Unavailable ones are clearly marked.</li>
+<li>VOMOS connected in all its categories; GetYourGuide/Viator VIP experiences and helicopter tours, and DiscoverCars premium cars, as soon as you join them in Travelpayouts.</li>
+<li>Console: Luxury tier, per-category links, on/off per partner.</li>
+<li>5 languages, phone and computer, tested live before I report.</li>
+</ul>
+</div>
+<div class="card">
+<h3 style="margin-top:0">Phase 2: AI Luxury Concierge <span class="price" style="float:right">$20</span></h3>
+<ul>
+<li>The AI detects luxury requests and switches mode by itself; luxury persona in the 5 languages + voice.</li>
+<li>Compares all active partners for the category; empty legs and flexibility suggestions.</li>
+<li>"Let our concierge handle it": requests with consent to the console + email, with status tracking.</li>
+</ul>
+</div>
+<div class="card">
+<h3 style="margin-top:0">Then, as partners approve you</h3>
+<ul>
+<li><b>Link partners:</b> free. You (or Jennifer) add them in the console.</li>
+<li><b>Widget / API partners</b> (LiteAPI hotels white label, VIPCars, StubHub, an empty-legs feed from VOMOS…): quoted one at a time, before any work.</li>
+<li><b>Real estate / Kay Diaspora:</b> quoted once the listings source is known.</li>
+</ul>
+</div>
+
+<h2>10. What I need from you</h2>
+<ol>
+<li><b>Approve Phase 1 (and Phase 2 if you wish)</b>, or tell me what to change.</li>
+<li><b>VOMOS:</b> your commission rates, and the 6 questions in section 2.</li>
+<li><b>Inside Travelpayouts</b> (no fee): join GetYourGuide, Viator, DiscoverCars, Booking, Ticketmaster, Vrbo. <b>Then apply to these partners</b> (all free to join, in order of value): Jets &amp; Partners, Airacer, Boatbookings, Sunset Exotics, VIPCars, onefinestay (Rakuten), Villanovo, LiteAPI, StubHub (Partnerize), CheapCaribbean (CJ).</li>
+<li><b>The Impact audit screenshot</b>: some of these brands may already be on Impact.</li>
+<li><b>Kay Diaspora:</b> its link and whether its listings can be reached.</li>
+</ol>
+
+<div class="foot">Prepared for TouPaTou by HaitiBiznis · Partner terms were read on each partner's own page on 11 Dec 2026 and can change. Check them in each program before relying on them.</div>
+</div></body></html>
