@@ -303,6 +303,7 @@ body.lux .nmic i{background:linear-gradient(135deg,var(--champ),var(--gold))!imp
     <h2 class="sec-h" data-t="haiti">Sèvis Ayiti</h2>
     <p class="sub" data-t="haitiSub">Rezèvasyon ak operatè lokal yo ap vini lè yo konfime.</p>
     <div class="svc" id="svc"></div>
+    <div id="viHT" hidden style="margin-top:14px"><h3 class="sec-h" style="font-size:1.05rem" data-t="viHT">Eksperyans an Ayiti</h3><div id="viHTw"></div></div>
   </section>
 
   <!-- approved partners (Jennifer switches them ON); hidden while none -->
@@ -475,6 +476,7 @@ body.lux .nmic i{background:linear-gradient(135deg,var(--champ),var(--gold))!imp
     luxConc: { ht: 'Pale ak konsyèj nou an (WhatsApp)', en: 'Talk to our concierge (WhatsApp)', fr: 'Parler à notre concierge (WhatsApp)', es: 'Habla con nuestro conserje (WhatsApp)', pt: 'Fale com nosso concierge (WhatsApp)' },
     luxConcMsg: { ht: 'Bonjou TouPaTou Luxury! Mwen bezwen èd pou: ', en: 'Hello TouPaTou Luxury! I need help with: ', fr: 'Bonjour TouPaTou Luxury ! J’ai besoin d’aide pour : ', es: '¡Hola TouPaTou Luxury! Necesito ayuda con: ', pt: 'Olá TouPaTou Luxury! Preciso de ajuda com: ' },
     luxConcTxt: { ht: 'Di nou sa ou bezwen: vwayaj, evènman, restoran, chofè, sipriz… Ekip nou an ap reponn ou sou WhatsApp.', en: 'Tell us what you need: trips, events, restaurants, chauffeur, surprises… Our team answers you on WhatsApp.', fr: 'Dites-nous ce qu’il vous faut : voyages, événements, restaurants, chauffeur, surprises… Notre équipe vous répond sur WhatsApp.', es: 'Dinos lo que necesitas: viajes, eventos, restaurantes, chofer, sorpresas… Nuestro equipo te responde por WhatsApp.', pt: 'Diga o que precisa: viagens, eventos, restaurantes, motorista, surpresas… Nossa equipe responde no WhatsApp.' },
+    viHT: { ht: 'Eksperyans an Ayiti (Viator)', en: 'Experiences in Haiti (Viator)', fr: 'Expériences en Haïti (Viator)', es: 'Experiencias en Haití (Viator)', pt: 'Experiências no Haiti (Viator)' },
     luxEmpty: { ht: 'Vòl "empty leg" (pi bon mache) sou VOMOS', en: 'Empty-leg deals (discounted) on VOMOS', fr: 'Vols « empty leg » (à prix réduit) sur VOMOS', es: 'Vuelos «empty leg» (con descuento) en VOMOS', pt: 'Voos "empty leg" (com desconto) na VOMOS' },
     luxChauf: { ht: 'Chofè prive sou VOMOS', en: 'Private chauffeur on VOMOS', fr: 'Chauffeur privé sur VOMOS', es: 'Chofer privado en VOMOS', pt: 'Motorista particular na VOMOS' },
     luxNoP: { ht: 'Nou ap aktive patnè pou sèvis sa a. Pandan tan sa a, konsyèj nou an ka ede w.', en: 'We are activating partners for this service. Meanwhile, our concierge can help you.', fr: 'Nous activons des partenaires pour ce service. En attendant, notre concierge peut vous aider.', es: 'Estamos activando socios para este servicio. Mientras tanto, nuestro conserje puede ayudarte.', pt: 'Estamos ativando parceiros para este serviço. Enquanto isso, nosso concierge pode ajudar.' },
@@ -714,11 +716,16 @@ body.lux .nmic i{background:linear-gradient(135deg,var(--champ),var(--gold))!imp
   }
   /* what serves a category: our search engine first; else a console partner that has a search link (template) for it.
      A partner with only a fixed link is NOT used for searches any more (that is what sent Haiti searches to Miami). */
-  function serviceFor(cat) {
-    var e = engineFor(cat); if (e) return { eng: e, name: e.name };
+  function partnerTpl(cat) {
     var pcs = (CATS.filter(function (c) { return c.k === cat; })[0] || {}).pc || [], hit = null;
     partnersFor(cat).some(function (p) { return pcs.some(function (c) { if ((p.templates || {})[c]) { hit = { p: p, tpl: p.templates[c], cat: c, name: p.name }; return true; } }); });
     return hit;
+  }
+  function serviceFor(cat) {
+    /* Experiences: a console partner with a search link (Viator, 11 Dec) comes first - it also covers Haiti, Expedia doesn't */
+    if (cat === 'exp') { var vp = partnerTpl(cat); if (vp) return vp; }
+    var e = engineFor(cat); if (e) return { eng: e, name: e.name };
+    return partnerTpl(cat);
   }
   /* the search: a partner's own search link when Jennifer has added one ({from} {to}...), else the partner's approved link */
   /* ═══ PRICE CALENDAR + NEARBY AIRPORTS (10 Dec 2026) ══════════════════════════════════════════════════════════
@@ -1039,7 +1046,7 @@ body.lux .nmic i{background:linear-gradient(135deg,var(--champ),var(--gold))!imp
       brand = sv.eng.brand; url = tpWrap(brand, r.url); pkey = sv.eng.partner || brand;
     } else {
       if (!(q.to || q.where)) { toast(t('need')); return; }
-      var tq = { from: q.fromC || from, to: q.toC || to, where: where, start: q.start, end: q.end, adults: q.adults || '1' };
+      var tq = { from: q.fromC || from, to: q.toC || to, where: q.place || where, start: q.start, end: q.end, adults: q.adults || '1' };
       url = sv.tpl.replace(/\{(from|to|where|start|end|adults)\}/g, function (_, k) { return encodeURIComponent(tq[k] || ''); }); pkey = sv.p.key; cat = sv.cat;
     }
     openUrl(url);
@@ -1073,7 +1080,7 @@ body.lux .nmic i{background:linear-gradient(135deg,var(--champ),var(--gold))!imp
   }
   /* Jeffery 11 Dec: a destination card = choose Flights / Hotels / Car rentals / Experiences, destination filled in */
   var DAIR = { miami: 'MIA', 'punta-cana': 'PUJ', 'new-york': 'JFK', montreal: 'YUL', paris: 'CDG', haiti: 'CAP', boston: 'BOS', 'santo-domingo': 'SDQ' };
-  function destCats(d) { return ['flights', 'hotels', 'cars', 'exp'].filter(function (c) { return serviceFor(c) && !((c === 'exp' || c === 'cars') && d.k === 'haiti'); }); }
+  function destCats(d) { return ['flights', 'hotels', 'cars', 'exp'].filter(function (c) { var sv = serviceFor(c); return sv && !(d.k === 'haiti' && (c === 'cars' || (c === 'exp' && sv.eng))); }); }
   function goDest(d, cat) {
     keep(); var P = store.get('tp_last', {});
     if (cat === 'flights') P.to = airLabel(d.k === 'haiti' && code(P.from || '') === 'CAP' ? 'PAP' : DAIR[d.k]); else P.where = d.q;
@@ -1097,6 +1104,18 @@ body.lux .nmic i{background:linear-gradient(135deg,var(--champ),var(--gold))!imp
     w.querySelectorAll('[data-dc]').forEach(function (b) { b.onclick = function () { w.remove(); goDest(d, b.getAttribute('data-dc')); }; });
     w.querySelector('[data-ft]').onclick = function () { w.remove(); toggleFav(d.k); };
   }
+  /* Viator widget (Jeffery's widget code, 11 Dec): real, bookable Haiti tours inside TouPaTou. Shown only while the Viator
+     partner is ON in the console, and hidden again if Viator's script doesn't render anything (no empty box). */
+  var VIW = { pid: 'P00337227', ref: 'W-eeff55ba-9adf-414a-a2b4-9cce2e5b7db6' }, viLoaded = false;
+  function drawViator() {
+    var box = $('viHT'); if (!box || viLoaded) return;
+    if (!PARTNERS.some(function (p) { return p.key === 'viator'; })) return;
+    viLoaded = true; box.hidden = false;
+    $('viHTw').innerHTML = '<div data-vi-partner-id="' + VIW.pid + '" data-vi-widget-ref="' + VIW.ref + '" data-vi-search-term="Haiti"></div>';
+    var sc = document.createElement('script'); sc.async = true; sc.src = 'https://www.viator.com/orion/partner/widget.js';
+    sc.onerror = function () { box.hidden = true; }; document.body.appendChild(sc);
+    setTimeout(function () { var w = $('viHTw'); if (!w || w.offsetHeight < 60) box.hidden = true; }, 12000);
+  }
   function drawSvc() { $('svc').innerHTML = [['heli', 'heli'], ['bus', 'bus'], ['boat', 'boat']].map(function (s) { return '<div>' + IC[s[0]] + esc(t(s[1])) + '<br><em>' + esc(t('soonB')) + '</em></div>'; }).join(''); }
   function travelPartners() { return PARTNERS.filter(function (p) { return (p.categories || []).some(function (c) { return c.indexOf('lux_') !== 0; }); }); }
   function drawPartners() {
@@ -1109,7 +1128,7 @@ body.lux .nmic i{background:linear-gradient(135deg,var(--champ),var(--gold))!imp
     document.querySelectorAll('#pgrid [data-p]').forEach(function (a) {
       a.onclick = function (ev) {
         var k = a.getAttribute('data-p'), first = null;
-        CATS.some(function (c) { var e = engineFor(c.k); if (e && e.partner === k) { first = c.k; return true; } });
+        CATS.some(function (c) { var e = engineFor(c.k), sv = serviceFor(c.k); if ((e && e.partner === k) || (sv && sv.p && sv.p.key === k)) { first = c.k; return true; } });
         if (first) { ev.preventDefault(); keep(); CUR = first; drawTabs(); drawForm(); $('search').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
         beacon(k, '');
       };
@@ -1228,7 +1247,7 @@ body.lux .nmic i{background:linear-gradient(135deg,var(--champ),var(--gold))!imp
   openAlertLink();
   /* approved partners from Jennifer's console (same list as Tikè Lakay; only ON + with a link) */
   fetch(API + '/api/partners?site=toupatou').then(function (r) { return r.json(); }).then(function (d) {
-    PARTNERS = (d && d.partners) || []; PLOADED = true; keep(); drawForm(); drawPartners(); drawLux();
+    PARTNERS = (d && d.partners) || []; PLOADED = true; keep(); drawForm(); drawPartners(); drawLux(); drawViator();
   }).catch(function () { PLOADED = true; drawLux(); });
   if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
 })();
