@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TouPaTou">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
 <style>
 /* ═══ TouPaTou by HaitiBiznis (Dec 2026, Jeffery's mockup). Red / navy / white. Static page + the HaitiBiznis partner
@@ -196,6 +196,48 @@ footer b{color:#fff;font-size:1.05rem}footer .links{display:flex;flex-wrap:wrap;
 .sheet .empty{color:var(--light);font-size:.9rem;margin-top:12px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;z-index:70;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-size:.86rem;font-weight:700;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 @media(min-width:900px){.bnav{display:none}body{padding-bottom:0}.card,.aihero{max-width:820px;margin-left:auto;margin-right:auto}}
+
+/* ===== Travel / Luxury switch + TouPaTou Luxury (11 Dec 2026) ===== */
+:root{--gold:#C9A96E;--champ:#E8D3A2;--night:#05070F;--midnight:#0A1230}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.mode button{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:14px;border:1.5px solid #D5DDEB;background:#fff;color:var(--navy);font:inherit;font-weight:800;font-size:1rem;cursor:pointer;transition:all .2s}
+.mode button .mi{font-size:1.05rem}
+.mode button[data-mode="travel"].on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 8px 20px -10px rgba(0,32,159,.7)}
+.mode button[data-mode="lux"]{color:#8A6A2F;border-color:#E3CF9F}
+.mode button[data-mode="lux"].on{background:linear-gradient(135deg,var(--champ),var(--gold));border-color:var(--gold);color:var(--night);box-shadow:0 8px 22px -10px rgba(201,169,110,.9)}
+body.lux{background:var(--night);color:#ECE6D6}
+body.lux .hdr{background:radial-gradient(120% 140% at 20% 0%,#1A2350 0%,var(--midnight) 55%,var(--night) 100%)}
+body.lux .tv{display:none!important}
+body.lux .mode button[data-mode="travel"]{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.14);color:#C9C3B4}
+body.lux .aihero{background:linear-gradient(180deg,rgba(5,7,15,.80) 0%,rgba(5,7,15,.48) 45%,rgba(10,18,48,.92) 100%),url(assets/lux-hero.webp) center/cover;border:1px solid rgba(201,169,110,.35);box-shadow:0 24px 50px -28px rgba(0,0,0,.9)}
+body.lux .aihero .ai-badge{color:var(--champ);border-color:rgba(201,169,110,.55)}
+body.lux .aihero h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:clamp(1.6rem,6.6vw,2.3rem);color:#F5EEDC}
+body.lux .aihero .slogan{background:transparent;color:var(--champ);font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:1.2rem;padding:0;box-shadow:none}
+body.lux .aihero .mic{background:linear-gradient(135deg,var(--champ),var(--gold));border-color:var(--champ);color:var(--night)}
+body.lux .aihero .send{background:var(--night);border:1.5px solid var(--gold);color:var(--champ)}
+body.lux .aihero .ai-ex button{border-color:rgba(201,169,110,.4);color:#F1E7CF;background:rgba(5,7,15,.35)}
+body.lux #aiOut .ai-msg{background:rgba(255,255,255,.96)}
+body.lux .sec-h,body.lux footer b{color:var(--champ)}
+body.lux .sec .eco a{filter:saturate(.85)}
+body.lux footer{background:var(--night);color:#A9A28F;border-top:1px solid rgba(201,169,110,.25)}
+body.lux .bnav{background:rgba(5,7,15,.96);border-top-color:rgba(201,169,110,.25)}
+body.lux .bnav a,body.lux .bnav button{color:#B7AF9C}body.lux .bnav .on{color:var(--champ)}
+body.lux .nmic i{background:linear-gradient(135deg,var(--champ),var(--gold))!important;color:var(--night)!important;border-color:var(--night)!important}
+.lux-sec{margin-top:14px}
+.lux-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:760px){.lux-grid{grid-template-columns:repeat(4,1fr)}}
+.lx{position:relative;display:block;width:100%;aspect-ratio:4/5;border-radius:18px;overflow:hidden;border:1px solid rgba(201,169,110,.35);background:#0C1330 center/cover;cursor:pointer;text-align:left;padding:0;font:inherit;color:#fff}
+.lx::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,15,0) 35%,rgba(5,7,15,.92) 100%)}
+.lx span{position:absolute;left:12px;right:12px;bottom:12px;z-index:2}
+.lx b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.3rem;line-height:1.05;color:#F5EEDC}
+.lx small{display:block;margin-top:4px;font-size:.72rem;font-weight:700;color:var(--champ);letter-spacing:.02em}
+.lx.off{filter:grayscale(.85) brightness(.75)}.lx.off small{color:#BDB6A4}
+.lx .soon{position:absolute;top:10px;left:10px;z-index:2;background:rgba(5,7,15,.75);border:1px solid rgba(201,169,110,.5);color:var(--champ);font-size:.68rem;font-weight:800;padding:3px 9px;border-radius:999px}
+.lux-disc{margin:12px 2px 0;font-size:.76rem;color:#A9A28F;line-height:1.5}
+.lxp{display:block;border:1.5px solid #E3CF9F;background:#FFFBF1;border-radius:14px;padding:12px;margin-top:8px;font-weight:800;color:#3A2C10}
+.lxp small{display:block;font-weight:600;color:#7A6A4A;margin-top:2px}
+.lxc{display:block;border:1.5px solid #CFE9D6;background:#F2FBF5;border-radius:14px;padding:12px;margin-top:8px;font-weight:800;color:#0E5A2A}
+.lx-tip{font-size:.8rem;color:#7A6A4A;margin-top:8px}
 </style>
 </head>
 <body>
@@ -207,11 +249,16 @@ footer b{color:#fff;font-size:1.05rem}footer .links{display:flex;flex-wrap:wrap;
 </div></header>
 
 <main class="wrap">
+  <!-- Travel / Luxury switch (Jeffery 11 Dec: "immediately below our existing logo and above the AI section") -->
+  <div class="mode" id="mode" role="tablist">
+    <button type="button" role="tab" data-mode="travel"><span class="mi">✈</span><span data-t="mTravel">Vwayaj</span></button>
+    <button type="button" role="tab" data-mode="lux"><span class="mi">◆</span><span data-t="mLux">Liks</span></button>
+  </div>
   <!-- TouPaTou AI first (Jeffery 10 Dec: "AI-first international travel search engine"). The AI never writes a price. -->
   <section class="aihero" id="ai">
-    <div class="ai-badge">✨ <span data-t="aiT">TouPaTou AI</span></div>
-    <h1 data-t="aiMsg">Pale oswa Ekri pou jwenn pi bon pri a.</h1>
-    <div class="slogan" data-t="slogan">Chèche. Konpare. Ekonomize.</div>
+    <div class="ai-badge"><span id="aiIco">✨</span> <span data-t="aiT" id="aiBadgeT">TouPaTou AI</span></div>
+    <h1 data-t="aiMsg" id="aiH1">Pale oswa Ekri pou jwenn pi bon pri a.</h1>
+    <div class="slogan" data-t="slogan" id="aiSlogan">Chèche. Konpare. Ekonomize.</div>
     <div class="ai-in">
       <textarea id="aiQ" rows="2" maxlength="600"></textarea>
       <button type="button" class="mic" id="aiMic" aria-label="🎤"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
@@ -222,8 +269,14 @@ footer b{color:#fff;font-size:1.05rem}footer .links{display:flex;flex-wrap:wrap;
     <div id="aiOut"></div>
   </section>
 
+  <!-- TouPaTou Luxury: 8 cards, each live only while a console partner is ON for it -->
+  <section class="lux-sec" id="luxe" hidden>
+    <div class="lux-grid" id="luxGrid"></div>
+    <p class="lux-disc" data-t="luxDisc"></p>
+  </section>
+
   <!-- search: each category has its own fields -->
-  <section class="card" id="search">
+  <section class="card tv" id="search">
     <div class="tabs" id="tabs"></div>
     <div id="form"></div>
     <button class="go" id="go"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span data-t="go">Chèche</span></button>
@@ -233,27 +286,27 @@ footer b{color:#fff;font-size:1.05rem}footer .links{display:flex;flex-wrap:wrap;
   </section>
 
   <!-- honest promises only -->
-  <div class="trust">
+  <div class="trust tv">
     <div><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-t="tr1">Peye an sekirite sou sit patnè a</span></div>
     <div><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M8 13l-2 8 6-3 6 3-2-8"/></svg><span data-t="tr2">Patnè vwayaj rekonèt</span></div>
     <div><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.9A8 8 0 1 1 21 12z"/></svg><span data-t="tr3">Èd sou WhatsApp</span></div>
     <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span data-t="tr4">5 lang</span></div>
   </div>
 
-  <section class="sec">
+  <section class="sec tv">
     <div class="row"><h2 class="sec-h" data-t="pop">Destinasyon popilè</h2><button class="lnk" id="favLnk" data-t="favs">Favori mwen</button></div>
     <div class="dests" id="dests"></div>
   </section>
 
   <!-- Haitian services: shown, clearly "coming soon" until providers are confirmed -->
-  <section class="sec">
+  <section class="sec tv">
     <h2 class="sec-h" data-t="haiti">Sèvis Ayiti</h2>
     <p class="sub" data-t="haitiSub">Rezèvasyon ak operatè lokal yo ap vini lè yo konfime.</p>
     <div class="svc" id="svc"></div>
   </section>
 
   <!-- approved partners (Jennifer switches them ON); hidden while none -->
-  <section class="sec" id="partners" hidden>
+  <section class="sec tv" id="partners" hidden>
     <h2 class="sec-h" data-t="ptn">Patnè vwayaj</h2>
     <div class="pgrid" id="pgrid"></div>
     <p class="disc" data-t="disc">Lyen afilye: ou rezève epi peye dirèkteman sou sit patnè a. TouPaTou ka touche yon komisyon, san okenn frè anplis pou ou. Pri ak disponiblite yo se patnè a ki bay yo.</p>
@@ -396,6 +449,34 @@ footer b{color:#fff;font-size:1.05rem}footer .links{display:flex;flex-wrap:wrap;
     tr3: { ht: 'Èd sou WhatsApp', en: 'Help on WhatsApp', fr: 'Aide sur WhatsApp', es: 'Ayuda por WhatsApp', pt: 'Ajuda no WhatsApp' },
     tr4: { ht: '5 lang', en: '5 languages', fr: '5 langues', es: '5 idiomas', pt: '5 idiomas' },
     pop: { ht: 'Destinasyon popilè', en: 'Popular destinations', fr: 'Destinations populaires', es: 'Destinos populares', pt: 'Destinos populares' },
+    mTravel: { ht: 'Vwayaj', en: 'Travel', fr: 'Voyage', es: 'Viajes', pt: 'Viagens' },
+    mLux: { ht: 'Liks', en: 'Luxury', fr: 'Luxe', es: 'Lujo', pt: 'Luxo' },
+    luxBadge: { ht: 'TouPaTou Luxury', en: 'TouPaTou Luxury', fr: 'TouPaTou Luxury', es: 'TouPaTou Luxury', pt: 'TouPaTou Luxury' },
+    luxMsg: { ht: 'Konsyèj liks pèsonèl ou.', en: 'Your Personal Luxury Concierge.', fr: 'Votre concierge de luxe personnel.', es: 'Tu conserje de lujo personal.', pt: 'Seu concierge de luxo pessoal.' },
+    luxSlogan: { ht: 'Travel Beyond Ordinary.', en: 'Travel Beyond Ordinary.', fr: 'Travel Beyond Ordinary.', es: 'Travel Beyond Ordinary.', pt: 'Travel Beyond Ordinary.' },
+    luxPh: { ht: 'Ex: Jèt prive Miami → Okap vandredi, 6 moun', en: 'e.g. Private jet Miami → Cap-Haïtien Friday, 6 of us', fr: 'Ex : Jet privé Miami → Cap-Haïtien vendredi, 6 personnes', es: 'Ej.: Jet privado Miami → Cap-Haïtien el viernes, 6 personas', pt: 'Ex.: Jato particular Miami → Cap-Haïtien na sexta, 6 pessoas' },
+    luxEx1: { ht: 'Jèt prive Miami → Okap, 6 moun', en: 'Private jet Miami → Cap-Haïtien, 6 of us', fr: 'Jet privé Miami → Cap-Haïtien, 6 pers.', es: 'Jet privado Miami → Cap-Haïtien, 6 pers.', pt: 'Jato Miami → Cap-Haïtien, 6 pessoas' },
+    luxEx2: { ht: 'Yot nan Bahamas pou yon wikenn', en: 'A yacht in the Bahamas for a weekend', fr: 'Un yacht aux Bahamas pour un week-end', es: 'Un yate en Bahamas un fin de semana', pt: 'Um iate nas Bahamas no fim de semana' },
+    luxEx3: { ht: 'Lamborghini nan Miami pou 3 jou', en: 'A Lamborghini in Miami for 3 days', fr: 'Une Lamborghini à Miami pour 3 jours', es: 'Un Lamborghini en Miami por 3 días', pt: 'Uma Lamborghini em Miami por 3 dias' },
+    lx_jets: { ht: 'Jèt prive', en: 'Private Jets', fr: 'Jets privés', es: 'Jets privados', pt: 'Jatos particulares' },
+    lx_heli: { ht: 'Elikoptè', en: 'Helicopters', fr: 'Hélicoptères', es: 'Helicópteros', pt: 'Helicópteros' },
+    lx_cars: { ht: 'Machin egzotik', en: 'Exotic Cars', fr: 'Voitures de prestige', es: 'Autos exóticos', pt: 'Carros exóticos' },
+    lx_villas: { ht: 'Vila liks', en: 'Luxury Villas', fr: 'Villas de luxe', es: 'Villas de lujo', pt: 'Vilas de luxo' },
+    lx_yachts: { ht: 'Yot', en: 'Yachts', fr: 'Yachts', es: 'Yates', pt: 'Iates' },
+    lx_estate: { ht: 'Imobilye liks', en: 'Luxury Real Estate', fr: 'Immobilier de luxe', es: 'Inmuebles de lujo', pt: 'Imóveis de luxo' },
+    lx_vip: { ht: 'Eksperyans VIP', en: 'VIP Experiences', fr: 'Expériences VIP', es: 'Experiencias VIP', pt: 'Experiências VIP' },
+    lx_concierge: { ht: 'Konsyèj pèsonèl', en: 'Personal Concierge', fr: 'Conciergerie privée', es: 'Conserje personal', pt: 'Concierge pessoal' },
+    luxSoon: { ht: 'Byento', en: 'Coming soon', fr: 'Bientôt', es: 'Próximamente', pt: 'Em breve' },
+    luxTeam: { ht: 'Ekip TouPaTou', en: 'TouPaTou team', fr: 'Équipe TouPaTou', es: 'Equipo TouPaTou', pt: 'Equipe TouPaTou' },
+    luxPick: { ht: 'Chwazi yon founisè:', en: 'Choose a provider:', fr: 'Choisissez un prestataire :', es: 'Elige un proveedor:', pt: 'Escolha um fornecedor:' },
+    luxAiSee: { ht: 'Pi bon founisè pou demann ou:', en: 'The best providers for your request:', fr: 'Les meilleurs prestataires pour votre demande :', es: 'Los mejores proveedores para tu solicitud:', pt: 'Os melhores fornecedores para seu pedido:' },
+    luxQuote: { ht: 'Mande yon pri sou {p}', en: 'Request a quote on {p}', fr: 'Demander un devis sur {p}', es: 'Pedir cotización en {p}', pt: 'Pedir cotação na {p}' },
+    luxTip: { ht: 'Voye demann ou sou {p} touswit, nan menm vizit la.', en: 'Send your request on {p} right away, in the same visit.', fr: 'Envoyez votre demande sur {p} tout de suite, pendant la même visite.', es: 'Envía tu solicitud en {p} enseguida, en la misma visita.', pt: 'Envie seu pedido na {p} agora mesmo, na mesma visita.' },
+    luxConc: { ht: 'Pale ak konsyèj nou an (WhatsApp)', en: 'Talk to our concierge (WhatsApp)', fr: 'Parler à notre concierge (WhatsApp)', es: 'Habla con nuestro conserje (WhatsApp)', pt: 'Fale com nosso concierge (WhatsApp)' },
+    luxConcMsg: { ht: 'Bonjou TouPaTou Luxury! Mwen bezwen èd pou: ', en: 'Hello TouPaTou Luxury! I need help with: ', fr: 'Bonjour TouPaTou Luxury ! J’ai besoin d’aide pour : ', es: '¡Hola TouPaTou Luxury! Necesito ayuda con: ', pt: 'Olá TouPaTou Luxury! Preciso de ajuda com: ' },
+    luxConcTxt: { ht: 'Di nou sa ou bezwen: vwayaj, evènman, restoran, chofè, sipriz… Ekip nou an ap reponn ou sou WhatsApp.', en: 'Tell us what you need: trips, events, restaurants, chauffeur, surprises… Our team answers you on WhatsApp.', fr: 'Dites-nous ce qu’il vous faut : voyages, événements, restaurants, chauffeur, surprises… Notre équipe vous répond sur WhatsApp.', es: 'Dinos lo que necesitas: viajes, eventos, restaurantes, chofer, sorpresas… Nuestro equipo te responde por WhatsApp.', pt: 'Diga o que precisa: viagens, eventos, restaurantes, motorista, surpresas… Nossa equipe responde no WhatsApp.' },
+    luxNoP: { ht: 'Nou ap aktive patnè pou sèvis sa a. Pandan tan sa a, konsyèj nou an ka ede w.', en: 'We are activating partners for this service. Meanwhile, our concierge can help you.', fr: 'Nous activons des partenaires pour ce service. En attendant, notre concierge peut vous aider.', es: 'Estamos activando socios para este servicio. Mientras tanto, nuestro conserje puede ayudarte.', pt: 'Estamos ativando parceiros para este serviço. Enquanto isso, nosso concierge pode ajudar.' },
+    luxDisc: { ht: 'Lyen afilye endepandan: ou mande pri epi ou rezève dirèkteman ak founisè a. TouPaTou ka touche yon komisyon, san frè anplis pou ou. Se founisè a ki bay pri ak disponiblite.', en: 'Independent affiliate links: you request quotes and book directly with the provider. TouPaTou may earn a commission at no extra cost to you. Prices and availability come from the provider.', fr: 'Liens affiliés indépendants : vous demandez un devis et réservez directement auprès du prestataire. TouPaTou peut percevoir une commission, sans frais supplémentaires pour vous. Prix et disponibilités viennent du prestataire.', es: 'Enlaces de afiliado independientes: pides cotización y reservas directamente con el proveedor. TouPaTou puede ganar una comisión sin costo extra para ti. Precios y disponibilidad los da el proveedor.', pt: 'Links de afiliado independentes: você pede cotação e reserva diretamente com o fornecedor. A TouPaTou pode ganhar comissão sem custo extra para você. Preços e disponibilidade vêm do fornecedor.' },
     destPick: { ht: 'Kisa ou vle chèche pou {d}?', en: 'What would you like to search for {d}?', fr: 'Que voulez-vous chercher pour {d} ?', es: '¿Qué quieres buscar para {d}?', pt: 'O que você quer buscar para {d}?' },
     destSet: { ht: '{d} mete nan rechèch la. Ranpli rès la epi peze Chèche.', en: '{d} added to the search. Fill in the rest and tap Search.', fr: '{d} ajouté à la recherche. Complétez et touchez Rechercher.', es: '{d} añadido a la búsqueda. Completa el resto y toca Buscar.', pt: '{d} adicionado à busca. Complete o resto e toque em Buscar.' },
     favOn: { ht: 'Mete l nan Favori mwen', en: 'Add to My favorites', fr: 'Ajouter à Mes favoris', es: 'Añadir a Mis favoritos', pt: 'Adicionar aos Meus favoritos' },
@@ -468,7 +549,7 @@ footer b{color:#fff;font-size:1.05rem}footer .links{display:flex;flex-wrap:wrap;
     { k: 'haiti', n: 'Ayiti', c: { ht: 'Lakay', en: 'Haiti', fr: 'Haïti', es: 'Haití', pt: 'Haiti' }, f: '🇭🇹', q: 'Haiti' },
     { k: 'boston', n: 'Boston', c: { ht: 'Etazini', en: 'USA', fr: 'États-Unis', es: 'EE. UU.', pt: 'EUA' }, f: '🇺🇸', q: 'Boston' },
     { k: 'santo-domingo', n: 'Santo Domingo', c: { ht: 'Repiblik Dominikèn', en: 'Dominican Republic', fr: 'Rép. dominicaine', es: 'Rep. Dominicana', pt: 'Rep. Dominicana' }, f: '🇩🇴', q: 'Santo Domingo' }];
-  var PARTNERS = [], CUR = 'flights', TRIP = 'round';
+  var PARTNERS = [], PLOADED = false, CUR = 'flights', TRIP = 'round', MODE = 'travel';
   var store = {
     get: function (k, d) { try { return JSON.parse(localStorage.getItem(k) || 'null') || d; } catch (e) { return d; } },
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -740,15 +821,16 @@ footer b{color:#fff;font-size:1.05rem}footer .links{display:flex;flex-wrap:wrap;
   function dayLbl(d) { try { return new Date(d + 'T12:00:00Z').toLocaleDateString(loc(), { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }); } catch (e) { return d; } }
   function drawAiIntro() {
     if (!$('aiQ')) return;
-    $('aiQ').placeholder = t('aiPh');
-    $('aiEx').innerHTML = ['aiEx1', 'aiEx2', 'aiEx3'].map(function (k) { return '<button type="button">' + esc(t(k)) + '</button>'; }).join('');
+    var L = MODE === 'lux';
+    $('aiQ').placeholder = t(L ? 'luxPh' : 'aiPh');
+    $('aiEx').innerHTML = (L ? ['luxEx1', 'luxEx2', 'luxEx3'] : ['aiEx1', 'aiEx2', 'aiEx3']).map(function (k) { return '<button type="button">' + esc(t(k)) + '</button>'; }).join('');
     $('aiEx').querySelectorAll('button').forEach(function (b) { b.onclick = function () { $('aiQ').value = b.textContent; askAi(); }; });
     drawSpk();
   }
   function askAi() {
     var q = String($('aiQ').value || '').trim(); if (!q || AI.busy) return; unlockAudio();
     AI.busy = true; $('aiGo').disabled = true; $('aiOut').innerHTML = '<div class="ai-msg">' + esc(t('aiWait')) + '</div>';
-    var body = JSON.stringify({ message: q, lang: LANG, prev: AI.prev, history: AI.hist.slice(-4) });
+    var body = JSON.stringify({ message: q, lang: LANG, prev: AI.prev, history: AI.hist.slice(-4), mode: MODE });
     /* slow connections (Jeffery 10 Dec): give up after 30 s and try once more before saying so */
     function once() { var c = window.AbortController ? new AbortController() : null, tm = c ? setTimeout(function () { c.abort(); }, 30000) : 0;
       return fetch(API + '/api/toupatou/ai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, signal: c ? c.signal : undefined })
@@ -760,6 +842,10 @@ footer b{color:#fff;font-size:1.05rem}footer .links{display:flex;flex-wrap:wrap;
   }
   function renderAi(j) {
     var it = j.intent || {}, h = '';
+    /* Jeffery 11 Dec: "The AI should automatically understand whether the customer is requesting regular or luxury travel
+       and switch to the appropriate experience." */
+    if (it.luxury) return renderLuxAi(j, it);
+    if (MODE === 'lux' && !j.clarify && ((it.origin_iata && it.destination_iata) || (it.wants || []).length)) setMode('travel', true);
     if (j.reply) h += '<div class="ai-msg">' + esc(j.reply) + '</div>';
     if (j.clarify) h += '<div class="ai-msg q">' + esc(j.clarify) + '</div>';
     var opts = j.options || [], cmp = j.compare || [], back = it.trip_days ? it.trip_days : 0;
@@ -1010,9 +1096,11 @@ footer b{color:#fff;font-size:1.05rem}footer .links{display:flex;flex-wrap:wrap;
     w.querySelector('[data-ft]').onclick = function () { w.remove(); toggleFav(d.k); };
   }
   function drawSvc() { $('svc').innerHTML = [['heli', 'heli'], ['bus', 'bus'], ['boat', 'boat']].map(function (s) { return '<div>' + IC[s[0]] + esc(t(s[1])) + '<br><em>' + esc(t('soonB')) + '</em></div>'; }).join(''); }
+  function travelPartners() { return PARTNERS.filter(function (p) { return (p.categories || []).some(function (c) { return c.indexOf('lux_') !== 0; }); }); }
   function drawPartners() {
-    $('partners').hidden = !PARTNERS.length;
-    $('pgrid').innerHTML = PARTNERS.map(function (p) {
+    var TP = travelPartners();
+    $('partners').hidden = !TP.length;
+    $('pgrid').innerHTML = TP.map(function (p) {
       return '<a class="pc" href="' + esc(p.url) + '" target="_blank" rel="sponsored noopener" data-p="' + esc(p.key) + '"><i>' + esc(p.icon || '🔗') + '</i><span><b>' + esc(p.name) + '</b><small>' + esc(t('on')) + ' ' + esc(p.name) + ' ↗</small></span></a>';
     }).join('');
     /* a partner that powers our searches (Expedia): its card opens OUR search for its first category, not its fixed link */
@@ -1056,19 +1144,81 @@ footer b{color:#fff;font-size:1.05rem}footer .links{display:flex;flex-wrap:wrap;
     sheet(t('ecoTitle'), '<div class="eco" style="margin-top:12px">' + document.querySelector('.eco').innerHTML + '</div><p class="empty"><a class="lnk" href="https://haitibiznis.com/">haitibiznis.com ›</a></p>');
   }
   $('nEco').onclick = ecoSheet; $('ecoBtn').onclick = ecoSheet;
+  /* ===== TouPaTou Luxury (Jeffery 11 Dec) =====
+     8 cards. A card is LIVE while at least one console partner is ON for its lux_* category (its per-category link is in
+     `templates`, e.g. VOMOS ?aff=2409&campaign=…); otherwise it is clearly marked "Coming soon" and offers the concierge.
+     Personal Concierge = the team on WhatsApp. Nothing here invents a price. */
+  var LUX = [{ k: 'jets' }, { k: 'heli' }, { k: 'cars' }, { k: 'villas' }, { k: 'yachts' }, { k: 'estate' }, { k: 'vip' }, { k: 'concierge' }];
+  var CONC_WA = '50946859702';
+  function luxPartners(k) { return PARTNERS.filter(function (p) { return (p.categories || []).indexOf('lux_' + k) >= 0 && ((p.templates || {})['lux_' + k] || p.url); }); }
+  function luxLink(p, k) { return (p.templates || {})['lux_' + k] || p.url; }
+  function concUrl(k, extra) { return 'https://wa.me/' + CONC_WA + '?text=' + encodeURIComponent(t('luxConcMsg') + (k && k !== 'concierge' ? t('lx_' + k) : '') + (extra ? ' — ' + extra : '')); }
+  function luxOpts(k, extra) {
+    var P = luxPartners(k), h = '';
+    if (k === 'concierge') h += '<p class="empty" style="text-align:left;margin:4px 0 6px">' + esc(t('luxConcTxt')) + '</p>';
+    else if (P.length) {
+      h += '<p class="empty" style="text-align:left;margin:4px 0 2px">' + esc(t('luxPick')) + '</p>' + P.map(function (p) {
+        return '<a class="lxp" href="' + esc(luxLink(p, k)) + '" target="_blank" rel="sponsored noopener" data-lp="' + esc(p.key) + '" data-lk="' + k + '">' + esc(p.icon || '◆') + ' ' + esc(t('luxQuote').replace('{p}', p.name)) + ' ↗<small>' + esc(t('luxTip').replace('{p}', p.name)) + '</small></a>';
+      }).join('');
+    } else h += '<p class="empty" style="text-align:left;margin:4px 0 6px">' + esc(t('luxNoP')) + '</p>';
+    h += '<a class="lxc" href="' + esc(concUrl(k, extra)) + '" target="_blank" rel="noopener" data-lc="' + k + '">💬 ' + esc(t('luxConc')) + ' ↗</a>';
+    return h;
+  }
+  function bindLux(root) {
+    root.querySelectorAll('[data-lp]').forEach(function (a) { a.addEventListener('click', function () { beacon(a.getAttribute('data-lp'), 'lux_' + a.getAttribute('data-lk')); }); });
+    root.querySelectorAll('[data-lc]').forEach(function (a) { a.addEventListener('click', function () { beacon('concierge', 'lux_concierge'); }); });
+  }
+  function drawLux() {
+    if (!$('luxGrid')) return;
+    $('luxGrid').innerHTML = LUX.map(function (c) {
+      var P = luxPartners(c.k), live = c.k === 'concierge' || P.length || !PLOADED;
+      var sub = c.k === 'concierge' ? t('luxTeam') : (P.length ? P.map(function (p) { return p.name; }).join(' · ') : (PLOADED ? t('luxSoon') : '…'));
+      return '<button type="button" class="lx' + (live ? '' : ' off') + '" data-lx="' + c.k + '" style="background-image:url(assets/lux-' + c.k + '.webp);background-position:' + ({ cars: '38% 80%', jets: '30% 60%', yachts: '45% 60%' }[c.k] || 'center') + '">' +
+        (live ? '' : '<i class="soon">' + esc(t('luxSoon')) + '</i>') + '<span><b>' + esc(t('lx_' + c.k)) + '</b><small>' + esc(sub) + '</small></span></button>';
+    }).join('');
+    $('luxGrid').querySelectorAll('[data-lx]').forEach(function (b) {
+      b.onclick = function () { var k = b.getAttribute('data-lx'); var w = sheet(t('lx_' + k), luxOpts(k)); bindLux(w); w.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setTimeout(function () { w.remove(); }, 300); }); }); };
+    });
+  }
+  function renderLuxAi(j, it) {
+    setMode('lux', true);
+    var h = '';
+    if (j.reply) h += '<div class="ai-msg">' + esc(j.reply) + '</div>';
+    if (j.clarify) h += '<div class="ai-msg q">' + esc(j.clarify) + '</div>';
+    var what = [it.origin_iata && it.destination_iata ? it.origin_iata + ' → ' + it.destination_iata : (it.destination_name || ''), it.depart_date || '', it.travelers > 1 ? it.travelers + ' pax' : ''].filter(Boolean).join(' · ');
+    h += '<div class="ai-msg"><b>◆ ' + esc(t('lx_' + it.luxury)) + '</b>' + (what ? ' · ' + esc(what) : '') + '<br><small>' + esc(t('luxAiSee')) + '</small>' + luxOpts(it.luxury, what) + '</div>';
+    $('aiOut').innerHTML = h; bindLux($('aiOut'));
+    if (AI.speak) speakText([j.reply, j.clarify].filter(Boolean).join(' '));
+  }
+  function setMode(m, quiet) {
+    MODE = m === 'lux' ? 'lux' : 'travel';
+    try { localStorage.setItem('tp_mode', MODE); } catch (e) {}
+    var L = MODE === 'lux';
+    document.body.classList.toggle('lux', L); $('luxe').hidden = !L;
+    document.querySelectorAll('#mode [data-mode]').forEach(function (b) { var on = b.getAttribute('data-mode') === MODE; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    $('aiH1').setAttribute('data-t', L ? 'luxMsg' : 'aiMsg'); $('aiSlogan').setAttribute('data-t', L ? 'luxSlogan' : 'slogan'); $('aiBadgeT').setAttribute('data-t', L ? 'luxBadge' : 'aiT');
+    $('aiIco').textContent = L ? '◆' : '✨';
+    ['aiH1', 'aiSlogan', 'aiBadgeT'].forEach(function (id) { $(id).textContent = t($(id).getAttribute('data-t')); });
+    var nl = document.querySelector('.bnav a[href="#search"], .bnav a[href="#luxe"]'); if (nl) nl.setAttribute('href', L ? '#luxe' : '#search');
+    document.querySelector('meta[name="theme-color"]') && document.querySelector('meta[name="theme-color"]').setAttribute('content', L ? '#05070F' : '#0B1F5C');
+    drawAiIntro(); if (L) drawLux();
+    if (!quiet) { $('aiOut').innerHTML = ''; window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  }
+  document.querySelectorAll('#mode [data-mode]').forEach(function (b) { b.onclick = function () { setMode(b.getAttribute('data-mode')); }; });
   /* language */
   function applyLang() {
     document.documentElement.lang = LANG;
     document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t(el.getAttribute('data-t')); });
-    $('lang').value = LANG; drawTabs(); drawForm(); drawDests(); drawSvc(); drawPartners(); drawAiIntro();
+    $('lang').value = LANG; drawTabs(); drawForm(); drawDests(); drawSvc(); drawPartners(); drawAiIntro(); drawLux();
   }
   $('lang').onchange = function () { keep(); LANG = this.value; try { localStorage.setItem('tp_lang', LANG); } catch (e) {} applyLang(); };
   applyLang();
+  (function () { var m = /[?&]mode=lux\b/.test(location.search) || location.hash === '#luxury' ? 'lux' : ''; if (!m) { try { m = localStorage.getItem('tp_mode') || 'travel'; } catch (e) { m = 'travel'; } } setMode(m, true); })();
   openAlertLink();
   /* approved partners from Jennifer's console (same list as Tikè Lakay; only ON + with a link) */
   fetch(API + '/api/partners?site=toupatou').then(function (r) { return r.json(); }).then(function (d) {
-    PARTNERS = (d && d.partners) || []; keep(); drawForm(); drawPartners();
-  }).catch(function () {});
+    PARTNERS = (d && d.partners) || []; PLOADED = true; keep(); drawForm(); drawPartners(); drawLux();
+  }).catch(function () { PLOADED = true; drawLux(); });
   if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
 })();
 </script>
