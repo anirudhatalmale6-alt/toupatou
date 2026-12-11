@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#0B1F5C">
 <meta property="og:title" content="TouPaTou AI — Search. Compare. Save.">
 <meta property="og:description" content="Speak or type to find the best deals on flights, hotels, car rentals and experiences. Chèche. Konpare. Ekonomize.">
-<meta property="og:image" content="https://toupatou.global/assets/icon-512.png">
+<meta property="og:image" content="https://toupatou.global/assets/toupatou-og.jpg"><meta property="og:image:width" content="1251"><meta property="og:image:height" content="864">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -26,10 +26,11 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 [hidden]{display:none!important}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
 /* compact header (Jeffery 10 Dec: "Compact header using our official TouPaTou wordmark") */
-.hdr{background:var(--navy);padding:8px 0;position:sticky;top:0;z-index:30}
+.hdr{background:#000;padding:4px 0;position:relative;z-index:30;border-bottom:1px solid rgba(10,140,255,.35)}
 .top{display:flex;align-items:center;gap:8px}
 .brand{flex:1;min-width:0}
-.brand img{height:40px;width:auto;max-width:100%;background:#fff;border-radius:10px;padding:4px 8px;display:block}
+.brand img{height:84px;width:auto;max-width:100%;display:block}
+@media(min-width:760px){.brand img{height:96px}}
 .pill{display:flex;align-items:center;gap:4px;height:36px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;padding:0 6px 0 10px}
 .pill svg{width:17px;height:17px}
 .pill select{border:0;background:transparent;font-weight:800;font-size:.84rem;color:#fff;-webkit-appearance:none;appearance:none;padding:6px 4px;cursor:pointer}
@@ -93,6 +94,14 @@ html,body{overflow-x:hidden}
 .ai-opt.best{border-color:#12A150;background:#E7F7EE}
 .ai-note{font-size:.74rem;color:var(--muted);margin-top:8px;line-height:1.4}
 .alert-b{margin-top:12px;width:100%;border:0;background:linear-gradient(160deg,#FFD24D,var(--gold));color:#1A1300;border-radius:14px;padding:13px;font:inherit;font-weight:800;font-size:.95rem;cursor:pointer;box-shadow:0 10px 22px -14px rgba(160,110,0,.9)}
+.acmp{display:block;text-align:right;font-size:.74rem;font-weight:700;color:#BFD7FF;text-decoration:underline;margin:-2px 6px 2px}
+.ai-msg .acmp,.sheet .acmp{color:var(--blue,#00209F)}
+.dpick{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dpick button{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px;font:inherit;font-weight:800;cursor:pointer;color:var(--text)}
+.dpick svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.dfav{margin-top:10px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid #F3C7CF;background:#FFF5F7;color:#9C0F2B;border-radius:14px;padding:11px;font:inherit;font-weight:800;cursor:pointer}
+.dfav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}.dfav.on svg{fill:currentColor}
+.fchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.fchips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 10px;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;color:var(--text)}
+.fchips button.x2{color:#9C0F2B;border-color:#F3C7CF}
 .s6{display:block;margin-top:10px;border:1.5px solid #F3C7CF;background:#FFF5F7;color:#9C0F2B;border-radius:14px;padding:10px 12px;font-weight:800;font-size:.86rem;text-decoration:none}
 .s6 small{display:block;font-weight:600;color:#7A5560;font-size:.76rem;margin-top:2px}
 .sheet .fld{display:block;margin-top:10px}.sheet .fld span{display:block;font-size:.72rem;font-weight:800;color:var(--light);text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px}
@@ -191,7 +200,7 @@ footer b{color:#fff;font-size:1.05rem}footer .links{display:flex;flex-wrap:wrap;
 </head>
 <body>
 <header class="hdr"><div class="wrap top">
-  <a class="brand" href="./" aria-label="TouPaTou"><img src="assets/toupatou-wordmark.png" alt="TouPaTou by HaitiBiznis" width="420" height="90"></a>
+  <a class="brand" href="./" aria-label="TouPaTou"><img src="assets/toupatou-logo-dark-h200.webp" alt="TouPaTou by HaitiBiznis" width="303" height="200"></a>
   <label class="pill" aria-label="Language"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
     <select id="lang"><option value="ht">HT</option><option value="en">EN</option><option value="fr">FR</option><option value="es">ES</option><option value="pt">PT</option></select></label>
   <button class="ib" id="ecoBtn" aria-label="HaitiBiznis"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
@@ -379,6 +388,7 @@ footer b{color:#fff;font-size:1.05rem}footer .links{display:flex;flex-wrap:wrap;
     needTo: { ht: 'Chwazi ayewopò destinasyon an nan lis la.', en: 'Choose the destination airport from the list.', fr: 'Choisissez l’aéroport d’arrivée dans la liste.', es: 'Elige el aeropuerto de destino de la lista.', pt: 'Escolha o aeroporto de destino na lista.' },
     needDate: { ht: 'Chwazi dat yo.', en: 'Choose your dates.', fr: 'Choisissez vos dates.', es: 'Elige tus fechas.', pt: 'Escolha as datas.' },
     badDates: { ht: 'Dat retou a dwe apre dat depa a.', en: 'The return date must be after the departure date.', fr: 'La date de retour doit suivre la date de départ.', es: 'La fecha de regreso debe ser posterior a la de salida.', pt: 'A data de volta deve ser depois da ida.' },
+    carHT: { ht: 'Patnè nou yo poko gen machin pou lwe an Ayiti. Pou deplase an Ayiti, sèvi ak MsouWout.', en: 'Our partners do not offer rental cars in Haiti yet. To get around in Haiti, use MsouWout.', fr: 'Nos partenaires ne proposent pas encore de location de voiture en Haïti. Pour vous déplacer en Haïti, utilisez MsouWout.', es: 'Nuestros socios aún no ofrecen autos de alquiler en Haití. Para moverte en Haití, usa MsouWout.', pt: 'Nossos parceiros ainda não oferecem carros de aluguel no Haiti. Para se deslocar no Haiti, use o MsouWout.' },
     expHT: { ht: 'Patnè nou yo poko gen aktivite an Ayiti. Operatè lokal yo ap vini byento sou TouPaTou.', en: 'Our partners do not list activities in Haiti yet. Local operators are coming soon to TouPaTou.', fr: 'Nos partenaires ne proposent pas encore d’activités en Haïti. Les opérateurs locaux arrivent bientôt sur TouPaTou.', es: 'Nuestros socios aún no ofrecen actividades en Haití. Los operadores locales llegarán pronto a TouPaTou.', pt: 'Nossos parceiros ainda não oferecem atividades no Haiti. Os operadores locais chegam em breve ao TouPaTou.' },
     need: { ht: 'Mete destinasyon an.', en: 'Enter the destination.', fr: 'Indiquez la destination.', es: 'Indica el destino.', pt: 'Informe o destino.' },
     tr1: { ht: 'Peye an sekirite sou sit patnè a', en: 'Pay securely on the partner’s site', fr: 'Paiement sécurisé chez le partenaire', es: 'Pago seguro en el sitio del socio', pt: 'Pagamento seguro no site do parceiro' },
@@ -386,6 +396,15 @@ footer b{color:#fff;font-size:1.05rem}footer .links{display:flex;flex-wrap:wrap;
     tr3: { ht: 'Èd sou WhatsApp', en: 'Help on WhatsApp', fr: 'Aide sur WhatsApp', es: 'Ayuda por WhatsApp', pt: 'Ajuda no WhatsApp' },
     tr4: { ht: '5 lang', en: '5 languages', fr: '5 langues', es: '5 idiomas', pt: '5 idiomas' },
     pop: { ht: 'Destinasyon popilè', en: 'Popular destinations', fr: 'Destinations populaires', es: 'Destinos populares', pt: 'Destinos populares' },
+    destPick: { ht: 'Kisa ou vle chèche pou {d}?', en: 'What would you like to search for {d}?', fr: 'Que voulez-vous chercher pour {d} ?', es: '¿Qué quieres buscar para {d}?', pt: 'O que você quer buscar para {d}?' },
+    destSet: { ht: '{d} mete nan rechèch la. Ranpli rès la epi peze Chèche.', en: '{d} added to the search. Fill in the rest and tap Search.', fr: '{d} ajouté à la recherche. Complétez et touchez Rechercher.', es: '{d} añadido a la búsqueda. Completa el resto y toca Buscar.', pt: '{d} adicionado à busca. Complete o resto e toque em Buscar.' },
+    favOn: { ht: 'Mete l nan Favori mwen', en: 'Add to My favorites', fr: 'Ajouter à Mes favoris', es: 'Añadir a Mis favoritos', pt: 'Adicionar aos Meus favoritos' },
+    favOff: { ht: 'Retire l nan Favori mwen', en: 'Remove from My favorites', fr: 'Retirer de Mes favoris', es: 'Quitar de Mis favoritos', pt: 'Remover dos Meus favoritos' },
+    favAdded: { ht: '♥ {d} nan Favori mwen kounye a.', en: '♥ {d} saved to My favorites.', fr: '♥ {d} ajouté à Mes favoris.', es: '♥ {d} guardado en Mis favoritos.', pt: '♥ {d} salvo nos Meus favoritos.' },
+    favGone: { ht: '{d} retire nan Favori mwen.', en: '{d} removed from My favorites.', fr: '{d} retiré de Mes favoris.', es: '{d} quitado de Mis favoritos.', pt: '{d} removido dos Meus favoritos.' },
+    favAlert: { ht: 'Alèt pri', en: 'Price alert', fr: 'Alerte prix', es: 'Alerta de precio', pt: 'Alerta de preço' },
+    airCmp: { ht: 'Konpare dirèkteman ak {a}', en: 'Compare directly with {a}', fr: 'Comparer directement avec {a}', es: 'Comparar directamente con {a}', pt: 'Comparar diretamente com {a}' },
+    aiSee: { ht: 'Wè rezilta yo', en: 'See results', fr: 'Voir les résultats', es: 'Ver resultados', pt: 'Ver resultados' },
     favs: { ht: 'Favori mwen', en: 'My favorites', fr: 'Mes favoris', es: 'Mis favoritos', pt: 'Meus favoritos' },
     haiti: { ht: 'Sèvis Ayiti', en: 'Haiti services', fr: 'Services en Haïti', es: 'Servicios en Haití', pt: 'Serviços no Haiti' },
     haitiSub: { ht: 'Rezèvasyon ak operatè lokal yo ap vini lè yo konfime.', en: 'Bookings with local operators open once they are confirmed.', fr: 'Les réservations avec les opérateurs locaux ouvriront après confirmation.', es: 'Las reservas con operadores locales abrirán cuando se confirmen.', pt: 'As reservas com operadores locais abrem quando forem confirmadas.' },
@@ -592,6 +611,7 @@ footer b{color:#fff;font-size:1.05rem}footer .links{display:flex;flex-wrap:wrap;
     cars: { brand: 'expedia', name: 'Expedia', partner: 'expedia', build: function (q) {
       if (!q.place && !q.whereC) return { err: 'need' }; if (!q.start || !q.end) return { err: 'needDate' }; if (q.end < q.start) return { err: 'badDates' };
       var loc = /\([A-Z]{3}\)/.test(q.where) ? q.whereC : q.place;           /* an airport from the list → its code; a city → its name */
+      if (/(^|, )Haiti$/.test(q.place) || ['PAP', 'CAP', 'JAK', 'CYA', 'JEE', 'PAX'].indexOf(q.whereC) >= 0) return { err: 'carHT' };   /* Expedia: no rental cars in Haiti (checked 11 Dec) */
       return { url: 'https://www.expedia.com/carsearch?' + qs({ locn: loc, date1: mdy(q.start), date2: mdy(q.end), time1: '1000AM', time2: '1000AM' }) };
     } },
     exp: { brand: 'expedia', name: 'Expedia', partner: 'expedia', build: function (q) {
@@ -632,7 +652,7 @@ footer b{color:#fff;font-size:1.05rem}footer .links{display:flex;flex-wrap:wrap;
   function drawS6() {
     var el = $('s6'); if (!el) return;
     var o = code(val('fFrom')), d = code(val('fTo'));
-    el.innerHTML = CUR === 'flights' ? s6Link(o, d, val('fStart'), (TRIP !== 'oneway') ? val('fEnd') : '', parseInt(val('fAdults'), 10) || 1) : '';
+    el.innerHTML = '';   /* Jeffery 11 Dec: no airline banner in the form - stay neutral; airline links only inside flight results */
   }
   function drawCal() {
     drawS6();
@@ -747,7 +767,8 @@ footer b{color:#fff;font-size:1.05rem}footer .links{display:flex;flex-wrap:wrap;
       if (j.prices === 'over_budget') h += '<div class="ai-msg q">' + esc(t('aiOver')) + '</div>';
       h += '<div class="ai-opts">' + opts.map(function (o, i) {
         return '<button type="button" class="ai-opt' + (i === 0 ? ' best' : '') + '" data-k="f" data-o="' + o.origin + '" data-d="' + o.destination + '" data-dt="' + o.date + '"><span><b>' + esc(o.origin + ' → ' + o.destination) + '</b><small>' +
-          esc(dayLbl(o.date)) + (o.transfers === 0 ? ' · ✈︎ direct' : '') + '</small></span><span class="pr">' + esc(t('from$')) + ' $' + o.price + '</span></button>';
+          esc(dayLbl(o.date)) + (o.transfers === 0 ? ' · ✈︎ direct' : '') + (AIRL[o.airline] ? ' · ' + esc(AIRL[o.airline].split('|')[0]) : '') + '</small></span><span class="pr">' + esc(t('from$')) + ' $' + o.price + '</span></button>' +
+          airCmp(o.airline, o.origin, o.destination, o.date, back ? plus(o.date, back) : '', it.travelers);
       }).join('') + '</div>';
     } else if (it.origin_iata && it.destination_iata) {
       h += '<div class="ai-opts"><button type="button" class="ai-opt" data-k="f" data-o="' + it.origin_iata + '" data-d="' + it.destination_iata + '" data-dt=""><span><b>' + esc(it.origin_iata + ' → ' + it.destination_iata) + '</b><small>' + esc(t('aiNoP')) + '</small></span><span class="pr">›</span></button></div>';
@@ -759,17 +780,21 @@ footer b{color:#fff;font-size:1.05rem}footer .links{display:flex;flex-wrap:wrap;
       }).join('') + '</div>';
     }
     var w = it.wants || [], place = it.destination_name || '';
+    /* hotel / car dates: the days the traveller gave (Jeffery 11 Dec: "15 to 18 December" left check-out empty) */
+    var hs = it.depart_date || (opts[0] ? opts[0].date : ''), he = it.return_date || (hs ? plus(hs, back || 3) : '');
     if (place && (w.indexOf('hotels') >= 0 || w.indexOf('cars') >= 0)) {
-      h += '<div class="ai-opts">' + (w.indexOf('hotels') >= 0 ? '<button type="button" class="ai-opt" data-k="h"><span><b>🏨 ' + esc(t('aiHotels') + ' ' + place) + '</b></span><span class="pr">›</span></button>' : '') +
-        (w.indexOf('cars') >= 0 ? '<button type="button" class="ai-opt" data-k="c"><span><b>🚗 ' + esc(t('aiCars') + ' ' + place) + '</b></span><span class="pr">›</span></button>' : '') + '</div>';
+      var hd = hs ? '<small>' + esc(dayLbl(hs) + (he ? ' → ' + dayLbl(he) : '')) + '</small>' : '';
+      h += '<div class="ai-opts">' + (w.indexOf('hotels') >= 0 ? '<button type="button" class="ai-opt" data-k="h"><span><b>🏨 ' + esc(t('aiHotels') + ' ' + place) + '</b>' + hd + '</span><span class="pr">' + esc(t('aiSee')) + ' ›</span></button>' : '') +
+        (w.indexOf('cars') >= 0 ? '<button type="button" class="ai-opt" data-k="c"><span><b>🚗 ' + esc(t('aiCars') + ' ' + place) + '</b>' + hd + '</span><span class="pr">' + esc(t('aiSee')) + ' ›</span></button>' : '') + '</div>';
     }
-    if (it.origin_iata && it.destination_iata) h += s6Link(it.origin_iata, it.destination_iata, it.depart_date || (opts[0] ? opts[0].date : ''), it.return_date || '', it.travelers);
+    if (!opts.length && it.origin_iata && it.destination_iata) h += airCmp(s6Url(it.origin_iata, it.destination_iata) ? 'S6' : '', it.origin_iata, it.destination_iata, it.depart_date || '', it.return_date || '', it.travelers);
     if (it.origin_iata && it.destination_iata) h += '<button type="button" class="alert-b" id="aiAl">' + esc(t('aiAlert')) + '</button>';
     if (opts.length) h += '<div class="ai-note">' + esc(t('aiNote')) + '</div>';
     /* Jeffery 10 Dec: "Automatically populate search fields based on the customer's voice or text request" */
     var filled = false;
     if (it.origin_iata && it.destination_iata) { var d0 = opts[0] ? opts[0].date : (it.depart_date || (it.month ? it.month + '-01' : '')); fillTrip('flights', it.origin_iata, it.destination_iata, d0, it.return_date || ((d0 && back) ? plus(d0, back) : ''), '', it.travelers, true); filled = true; }
-    else if (place && w.indexOf('hotels') >= 0) { fillTrip('hotels', '', '', '', '', place, it.travelers, true); filled = true; }
+    else if (place && w.indexOf('hotels') >= 0) { fillTrip('hotels', '', '', hs, he, place, it.travelers, true); filled = true; }
+    else if (place && w.indexOf('cars') >= 0) { fillTrip('cars', '', '', hs, he, place, it.travelers, true); filled = true; }
     if (filled) h += '<div class="ai-note">' + esc(t('aiFilled')) + '</div>';
     $('aiOut').innerHTML = h;
     var al = $('aiAl'); if (al) al.onclick = function () { alertSheet(it.origin_iata, it.destination_iata, it.month || today(0).slice(0, 7), opts[0] ? opts[0].price : 0); };
@@ -777,8 +802,10 @@ footer b{color:#fff;font-size:1.05rem}footer .links{display:flex;flex-wrap:wrap;
     $('aiOut').querySelectorAll('[data-k]').forEach(function (b) {
       b.onclick = function () {
         var k = b.getAttribute('data-k'), dt = b.getAttribute('data-dt') || '', first = opts[0] ? opts[0].date : '';
-        if (k === 'f') fillTrip('flights', b.getAttribute('data-o'), b.getAttribute('data-d'), dt || (it.month ? it.month + '-01' : ''), (dt && back) ? plus(dt, back) : '', '', it.travelers);
-        else fillTrip(k === 'h' ? 'hotels' : 'cars', '', '', first, first && back ? plus(first, back) : (first ? plus(first, 3) : ''), place, it.travelers);
+        if (k === 'f') fillTrip('flights', b.getAttribute('data-o'), b.getAttribute('data-d'), dt || it.depart_date || (it.month ? it.month + '-01' : ''), (dt && back) ? plus(dt, back) : (it.return_date || ''), '', it.travelers, true);
+        else fillTrip(k === 'h' ? 'hotels' : 'cars', '', '', hs, he, place, it.travelers, true);
+        /* Jeffery 11 Dec: "I didn't get any results from the ask" - one tap on an answer now OPENS the results */
+        $('go').click();
       };
     });
   }
@@ -898,6 +925,18 @@ footer b{color:#fff;font-size:1.05rem}footer .links{display:flex;flex-wrap:wrap;
     var u = s6Url(o, d, start, end, adults); if (!u) return '';
     return '<a class="s6" href="' + esc(u) + '" target="_blank" rel="noopener" data-s6="1">✈︎ ' + esc(t('s6Cmp')) + ' ↗<small>' + esc(t('s6Note')) + '</small></a>';
   }
+  /* "Compare directly with airline" (Jeffery 11 Dec): a discreet link inside flight RESULTS, for any airline we know.
+     Sunrise opens its own search pre-filled (verified format); the others open the airline's booking site. */
+  var AIRL = { S6: 'Sunrise Airways|https://www.sunriseairways.net/', AA: 'American Airlines|https://www.aa.com/', B6: 'JetBlue|https://www.jetblue.com/',
+    NK: 'Spirit|https://www.spirit.com/', DL: 'Delta|https://www.delta.com/', UA: 'United|https://www.united.com/', WN: 'Southwest|https://www.southwest.com/',
+    F9: 'Frontier|https://www.flyfrontier.com/', AC: 'Air Canada|https://www.aircanada.com/', TS: 'Air Transat|https://www.airtransat.com/', AF: 'Air France|https://www.airfrance.com/',
+    TX: 'Air Caraïbes|https://www.aircaraibes.com/', CM: 'Copa Airlines|https://www.copaair.com/', DM: 'Arajet|https://www.arajet.com/', JY: 'interCaribbean|https://www.intercaribbean.com/',
+    AV: 'Avianca|https://www.avianca.com/', IB: 'Iberia|https://www.iberia.com/', UX: 'Air Europa|https://www.aireuropa.com/', BW: 'Caribbean Airlines|https://www.caribbean-airlines.com/' };
+  function airCmp(al, o, d, start, end, adults) {
+    var a = AIRL[al]; if (!a) return '';
+    var u = (al === 'S6' && s6Url(o, d, start, end, adults)) || a.split('|')[1];
+    return '<a class="acmp" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t('airCmp').replace('{a}', a.split('|')[0])) + ' ↗</a>';
+  }
   /* open the provider's search. Synchronous window.open in the tap (phones block pop-ups opened later). */
   $('go').onclick = function () {
     keep();
@@ -939,12 +978,36 @@ footer b{color:#fff;font-size:1.05rem}footer .links{display:flex;flex-wrap:wrap;
     document.querySelectorAll('.dest').forEach(function (el) {
       el.onclick = function (ev) {
         var fb = ev.target.closest('[data-fav]');
-        if (fb) { ev.stopPropagation(); var k = fb.getAttribute('data-fav'), F2 = store.get('tp_fav', []), i = F2.indexOf(k); if (i >= 0) F2.splice(i, 1); else F2.push(k); store.set('tp_fav', F2); fb.classList.toggle('on', i < 0); return; }
-        var d = DESTS.filter(function (x) { return x.k === el.getAttribute('data-d'); })[0];
-        var P = store.get('tp_last', {}); P.where = d.q; P.to = d.q; store.set('tp_last', P);
-        CUR = serviceFor('hotels') ? 'hotels' : CUR; drawTabs(); drawForm(); $('search').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (fb) { ev.stopPropagation(); toggleFav(fb.getAttribute('data-fav')); return; }
+        destSheet(DESTS.filter(function (x) { return x.k === el.getAttribute('data-d'); })[0]);
       };
     });
+  }
+  /* Jeffery 11 Dec: a destination card = choose Flights / Hotels / Car rentals / Experiences, destination filled in */
+  var DAIR = { miami: 'MIA', 'punta-cana': 'PUJ', 'new-york': 'JFK', montreal: 'YUL', paris: 'CDG', haiti: 'CAP', boston: 'BOS', 'santo-domingo': 'SDQ' };
+  function destCats(d) { return ['flights', 'hotels', 'cars', 'exp'].filter(function (c) { return serviceFor(c) && !((c === 'exp' || c === 'cars') && d.k === 'haiti'); }); }
+  function goDest(d, cat) {
+    keep(); var P = store.get('tp_last', {});
+    if (cat === 'flights') P.to = airLabel(d.k === 'haiti' && code(P.from || '') === 'CAP' ? 'PAP' : DAIR[d.k]); else P.where = d.q;
+    store.set('tp_last', P); CUR = cat; drawTabs(); drawForm();
+    $('search').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var next = cat === 'flights' ? (!val('fFrom') ? 'fFrom' : 'fStart') : 'fStart';
+    setTimeout(function () { var e = $(next); if (e && !e.value) { try { e.focus({ preventScroll: true }); } catch (x) {} } }, 450);
+    toast(t('destSet').replace('{d}', d.n));
+  }
+  function toggleFav(k) {
+    var F = store.get('tp_fav', []), i = F.indexOf(k), d = DESTS.filter(function (x) { return x.k === k; })[0];
+    if (i >= 0) F.splice(i, 1); else F.push(k); store.set('tp_fav', F);
+    var b = document.querySelector('.dest [data-fav="' + k + '"]'); if (b) b.classList.toggle('on', i < 0);
+    toast(t(i < 0 ? 'favAdded' : 'favGone').replace('{d}', d ? d.n : k));
+  }
+  function destSheet(d) {
+    var on = store.get('tp_fav', []).indexOf(d.k) >= 0;
+    var w = sheet(d.f + ' ' + d.n, '<p class="empty" style="margin:4px 0 10px;text-align:left">' + esc(t('destPick').replace('{d}', d.n)) + '</p><div class="dpick">' +
+      destCats(d).map(function (c) { return '<button type="button" data-dc="' + c + '">' + IC[c] + '<span>' + esc(t(c)) + '</span></button>'; }).join('') + '</div>' +
+      '<button type="button" class="dfav' + (on ? ' on' : '') + '" data-ft="1">' + IC.heart + '<span>' + esc(t(on ? 'favOff' : 'favOn')) + '</span></button>');
+    w.querySelectorAll('[data-dc]').forEach(function (b) { b.onclick = function () { w.remove(); goDest(d, b.getAttribute('data-dc')); }; });
+    w.querySelector('[data-ft]').onclick = function () { w.remove(); toggleFav(d.k); };
   }
   function drawSvc() { $('svc').innerHTML = [['heli', 'heli'], ['bus', 'bus'], ['boat', 'boat']].map(function (s) { return '<div>' + IC[s[0]] + esc(t(s[1])) + '<br><em>' + esc(t('soonB')) + '</em></div>'; }).join(''); }
   function drawPartners() {
@@ -974,10 +1037,19 @@ footer b{color:#fff;font-size:1.05rem}footer .links{display:flex;flex-wrap:wrap;
       return '<div class="it"><b>' + esc(t(x.cat)) + ' · ' + esc(x.s) + '</b><small>' + esc(new Date(x.at).toLocaleString()) + ' · ' + esc(x.p) + '</small><br><a class="lnk" data-again="1" href="' + esc(x.url) + '" target="_blank" rel="sponsored noopener">' + esc(t('again')) + ' ↗</a></div>';
     }).join('') : '<p class="empty">' + esc(t('none')) + '</p>'));
   };
+  /* My favorites: each one searchable in one tap, a price alert from the traveller's usual airport, and remove */
   function favSheet() {
-    var F = store.get('tp_fav', []);
-    var w = sheet(t('favT'), F.length ? DESTS.filter(function (d) { return F.indexOf(d.k) >= 0; }).map(function (d) { return '<div class="it" data-go="' + d.k + '" style="cursor:pointer"><b>' + d.f + ' ' + esc(d.n) + '</b><small>' + esc(d.c[LANG] || d.c.en) + '</small></div>'; }).join('') : '<p class="empty">' + esc(t('favN')) + '</p>');
-    w.querySelectorAll('[data-go]').forEach(function (el) { el.onclick = function () { w.remove(); var d = document.querySelector('.dest[data-d="' + el.getAttribute('data-go') + '"]'); if (d) d.click(); }; });
+    var F = store.get('tp_fav', []), from = code(store.get('tp_last', {}).from || '');
+    var w = sheet(t('favT'), F.length ? DESTS.filter(function (d) { return F.indexOf(d.k) >= 0; }).map(function (d) {
+      return '<div class="it"><b>' + d.f + ' ' + esc(d.n) + '</b><small>' + esc(d.c[LANG] || d.c.en) + '</small><div class="fchips">' +
+        destCats(d).map(function (c) { return '<button type="button" data-fk="' + d.k + '" data-fc="' + c + '">' + esc(t(c)) + '</button>'; }).join('') +
+        (from && from !== DAIR[d.k] ? '<button type="button" data-fa="' + d.k + '">🔔 ' + esc(t('favAlert')) + ' ' + esc(from + ' → ' + DAIR[d.k]) + '</button>' : '') +
+        '<button type="button" class="x2" data-fx="' + d.k + '">× ' + esc(t('favOff')) + '</button></div></div>';
+    }).join('') : '<p class="empty">' + esc(t('favN')) + '</p>');
+    var D = function (k) { return DESTS.filter(function (x) { return x.k === k; })[0]; };
+    w.querySelectorAll('[data-fc]').forEach(function (b) { b.onclick = function () { w.remove(); goDest(D(b.getAttribute('data-fk')), b.getAttribute('data-fc')); }; });
+    w.querySelectorAll('[data-fa]').forEach(function (b) { b.onclick = function () { w.remove(); alertSheet(from, DAIR[b.getAttribute('data-fa')], today(0).slice(0, 7), 0); }; });
+    w.querySelectorAll('[data-fx]').forEach(function (b) { b.onclick = function () { w.remove(); toggleFav(b.getAttribute('data-fx')); favSheet(); }; });
   }
   if ($('nFav')) $('nFav').onclick = favSheet; $('favLnk').onclick = favSheet;
   function ecoSheet() {
