@@ -475,6 +475,8 @@ body.lux .nmic i{background:linear-gradient(135deg,var(--champ),var(--gold))!imp
     luxConc: { ht: 'Pale ak konsyèj nou an (WhatsApp)', en: 'Talk to our concierge (WhatsApp)', fr: 'Parler à notre concierge (WhatsApp)', es: 'Habla con nuestro conserje (WhatsApp)', pt: 'Fale com nosso concierge (WhatsApp)' },
     luxConcMsg: { ht: 'Bonjou TouPaTou Luxury! Mwen bezwen èd pou: ', en: 'Hello TouPaTou Luxury! I need help with: ', fr: 'Bonjour TouPaTou Luxury ! J’ai besoin d’aide pour : ', es: '¡Hola TouPaTou Luxury! Necesito ayuda con: ', pt: 'Olá TouPaTou Luxury! Preciso de ajuda com: ' },
     luxConcTxt: { ht: 'Di nou sa ou bezwen: vwayaj, evènman, restoran, chofè, sipriz… Ekip nou an ap reponn ou sou WhatsApp.', en: 'Tell us what you need: trips, events, restaurants, chauffeur, surprises… Our team answers you on WhatsApp.', fr: 'Dites-nous ce qu’il vous faut : voyages, événements, restaurants, chauffeur, surprises… Notre équipe vous répond sur WhatsApp.', es: 'Dinos lo que necesitas: viajes, eventos, restaurantes, chofer, sorpresas… Nuestro equipo te responde por WhatsApp.', pt: 'Diga o que precisa: viagens, eventos, restaurantes, motorista, surpresas… Nossa equipe responde no WhatsApp.' },
+    luxEmpty: { ht: 'Vòl "empty leg" (pi bon mache) sou VOMOS', en: 'Empty-leg deals (discounted) on VOMOS', fr: 'Vols « empty leg » (à prix réduit) sur VOMOS', es: 'Vuelos «empty leg» (con descuento) en VOMOS', pt: 'Voos "empty leg" (com desconto) na VOMOS' },
+    luxChauf: { ht: 'Chofè prive sou VOMOS', en: 'Private chauffeur on VOMOS', fr: 'Chauffeur privé sur VOMOS', es: 'Chofer privado en VOMOS', pt: 'Motorista particular na VOMOS' },
     luxNoP: { ht: 'Nou ap aktive patnè pou sèvis sa a. Pandan tan sa a, konsyèj nou an ka ede w.', en: 'We are activating partners for this service. Meanwhile, our concierge can help you.', fr: 'Nous activons des partenaires pour ce service. En attendant, notre concierge peut vous aider.', es: 'Estamos activando socios para este servicio. Mientras tanto, nuestro conserje puede ayudarte.', pt: 'Estamos ativando parceiros para este serviço. Enquanto isso, nosso concierge pode ajudar.' },
     luxDisc: { ht: 'Lyen afilye endepandan: ou mande pri epi ou rezève dirèkteman ak founisè a. TouPaTou ka touche yon komisyon, san frè anplis pou ou. Se founisè a ki bay pri ak disponiblite.', en: 'Independent affiliate links: you request quotes and book directly with the provider. TouPaTou may earn a commission at no extra cost to you. Prices and availability come from the provider.', fr: 'Liens affiliés indépendants : vous demandez un devis et réservez directement auprès du prestataire. TouPaTou peut percevoir une commission, sans frais supplémentaires pour vous. Prix et disponibilités viennent du prestataire.', es: 'Enlaces de afiliado independientes: pides cotización y reservas directamente con el proveedor. TouPaTou puede ganar una comisión sin costo extra para ti. Precios y disponibilidad los da el proveedor.', pt: 'Links de afiliado independentes: você pede cotação e reserva diretamente com o fornecedor. A TouPaTou pode ganhar comissão sem custo extra para você. Preços e disponibilidade vêm do fornecedor.' },
     destPick: { ht: 'Kisa ou vle chèche pou {d}?', en: 'What would you like to search for {d}?', fr: 'Que voulez-vous chercher pour {d} ?', es: '¿Qué quieres buscar para {d}?', pt: 'O que você quer buscar para {d}?' },
@@ -1152,13 +1154,22 @@ body.lux .nmic i{background:linear-gradient(135deg,var(--champ),var(--gold))!imp
   var CONC_WA = '50946859702';
   function luxPartners(k) { return PARTNERS.filter(function (p) { return (p.categories || []).indexOf('lux_' + k) >= 0 && ((p.templates || {})['lux_' + k] || p.url); }); }
   function luxLink(p, k) { return (p.templates || {})['lux_' + k] || p.url; }
+  /* VOMOS also has empty legs (jets) and chauffeurs (cars): same affiliate code as the console link, own campaign tag */
+  function vomosExtra(p, k) {
+    var X = { jets: ['empty-leg-specials', 'luxEmpty', 'emptylegs'], cars: ['chauffeur-services', 'luxChauf', 'chauffeur'] }[k];
+    if (p.key !== 'vomos' || !X) return '';
+    var aff = ''; try { aff = new URL(luxLink(p, k)).searchParams.get('aff') || ''; } catch (e) {}
+    if (!/^\d+$/.test(aff)) return '';
+    var u = 'https://vomos.com/' + X[0] + '/?aff=' + aff + '&campaign=toupatou-' + X[2];
+    return '<a class="lxp" href="' + esc(u) + '" target="_blank" rel="sponsored noopener" data-lp="vomos" data-lk="' + k + '">◆ ' + esc(t(X[1])) + ' ↗</a>';
+  }
   function concUrl(k, extra) { return 'https://wa.me/' + CONC_WA + '?text=' + encodeURIComponent(t('luxConcMsg') + (k && k !== 'concierge' ? t('lx_' + k) : '') + (extra ? ' — ' + extra : '')); }
   function luxOpts(k, extra) {
     var P = luxPartners(k), h = '';
     if (k === 'concierge') h += '<p class="empty" style="text-align:left;margin:4px 0 6px">' + esc(t('luxConcTxt')) + '</p>';
     else if (P.length) {
       h += '<p class="empty" style="text-align:left;margin:4px 0 2px">' + esc(t('luxPick')) + '</p>' + P.map(function (p) {
-        return '<a class="lxp" href="' + esc(luxLink(p, k)) + '" target="_blank" rel="sponsored noopener" data-lp="' + esc(p.key) + '" data-lk="' + k + '">' + esc(p.icon || '◆') + ' ' + esc(t('luxQuote').replace('{p}', p.name)) + ' ↗<small>' + esc(t('luxTip').replace('{p}', p.name)) + '</small></a>';
+        return '<a class="lxp" href="' + esc(luxLink(p, k)) + '" target="_blank" rel="sponsored noopener" data-lp="' + esc(p.key) + '" data-lk="' + k + '">' + esc(p.icon || '◆') + ' ' + esc(t('luxQuote').replace('{p}', p.name)) + ' ↗<small>' + esc(t('luxTip').replace('{p}', p.name)) + '</small></a>' + vomosExtra(p, k);
       }).join('');
     } else h += '<p class="empty" style="text-align:left;margin:4px 0 6px">' + esc(t('luxNoP')) + '</p>';
     h += '<a class="lxc" href="' + esc(concUrl(k, extra)) + '" target="_blank" rel="noopener" data-lc="' + k + '">💬 ' + esc(t('luxConc')) + ' ↗</a>';
