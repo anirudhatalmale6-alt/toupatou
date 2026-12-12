@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ht"><head><meta charset="UTF-8"><meta name="impact-site-verification" value="145e7710-8658-417c-8983-7a1020fd4f63"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<html lang="ht"><head><meta charset="UTF-8"><meta name="impact-site-verification" value="145e7710-8658-417c-8983-7a1020fd4f63"><meta name="impact-site-verification" value="7b238799-378e-4d73-a6af-756b912a437e"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TouPaTou AI — Chèche. Konpare. Ekonomize.</title>
 <meta name="description" content="TouPaTou by HaitiBiznis: Pale oswa Ekri pou jwenn pi bon pri a. Vòl, otèl, lwaye machin ak eksperyans. Chèche. Konpare. Ekonomize.">
 <meta name="theme-color" content="#0B1F5C">
@@ -476,6 +476,11 @@ body.lux .nmic i{background:linear-gradient(135deg,var(--champ),var(--gold))!imp
     luxConc: { ht: 'Pale ak konsyèj nou an (WhatsApp)', en: 'Talk to our concierge (WhatsApp)', fr: 'Parler à notre concierge (WhatsApp)', es: 'Habla con nuestro conserje (WhatsApp)', pt: 'Fale com nosso concierge (WhatsApp)' },
     luxConcMsg: { ht: 'Bonjou TouPaTou Luxury! Mwen bezwen èd pou: ', en: 'Hello TouPaTou Luxury! I need help with: ', fr: 'Bonjour TouPaTou Luxury ! J’ai besoin d’aide pour : ', es: '¡Hola TouPaTou Luxury! Necesito ayuda con: ', pt: 'Olá TouPaTou Luxury! Preciso de ajuda com: ' },
     luxConcTxt: { ht: 'Di nou sa ou bezwen: vwayaj, evènman, restoran, chofè, sipriz… Ekip nou an ap reponn ou sou WhatsApp.', en: 'Tell us what you need: trips, events, restaurants, chauffeur, surprises… Our team answers you on WhatsApp.', fr: 'Dites-nous ce qu’il vous faut : voyages, événements, restaurants, chauffeur, surprises… Notre équipe vous répond sur WhatsApp.', es: 'Dinos lo que necesitas: viajes, eventos, restaurantes, chofer, sorpresas… Nuestro equipo te responde por WhatsApp.', pt: 'Diga o que precisa: viagens, eventos, restaurantes, motorista, surpresas… Nossa equipe responde no WhatsApp.' },
+    aiExp: { ht: 'Eksperyans nan', en: 'Experiences in', fr: 'Activités à', es: 'Experiencias en', pt: 'Experiências em' },
+    luxBook: { ht: 'Wè epi rezève sou {p}', en: 'See & book on {p}', fr: 'Voir et réserver sur {p}', es: 'Ver y reservar en {p}', pt: 'Ver e reservar na {p}' },
+    heliTour: { ht: 'Tou an elikoptè', en: 'Helicopter tours', fr: 'Tours en hélicoptère', es: 'Tours en helicóptero', pt: 'Passeios de helicóptero' },
+    heliCharter: { ht: 'Charter elikoptè prive', en: 'Private helicopter charter', fr: 'Hélicoptère privé (charter)', es: 'Chárter privado en helicóptero', pt: 'Fretamento privado de helicóptero' },
+    heliCharterTxt: { ht: 'Sou demann: konsyèj nou an kontakte operatè yo pou ou.', en: 'On request: our concierge contacts the operators for you.', fr: 'Sur demande : notre concierge contacte les opérateurs pour vous.', es: 'Bajo pedido: nuestro conserje contacta a los operadores por ti.', pt: 'Sob consulta: nosso concierge contata os operadores para você.' },
     viHT: { ht: 'Eksperyans ayisyen (Viator)', en: 'Haitian experiences (Viator)', fr: 'Expériences haïtiennes (Viator)', es: 'Experiencias haitianas (Viator)', pt: 'Experiências haitianas (Viator)' },
     luxEmpty: { ht: 'Vòl "empty leg" (pi bon mache) sou VOMOS', en: 'Empty-leg deals (discounted) on VOMOS', fr: 'Vols « empty leg » (à prix réduit) sur VOMOS', es: 'Vuelos «empty leg» (con descuento) en VOMOS', pt: 'Voos "empty leg" (com desconto) na VOMOS' },
     luxChauf: { ht: 'Chofè prive sou VOMOS', en: 'Private chauffeur on VOMOS', fr: 'Chauffeur privé sur VOMOS', es: 'Chofer privado en VOMOS', pt: 'Motorista particular na VOMOS' },
@@ -667,6 +672,7 @@ body.lux .nmic i{background:linear-gradient(135deg,var(--champ),var(--gold))!imp
     'santo domingo': 'Santo Domingo, Dominican Republic', 'santiago dr': 'Santiago de los Caballeros, Dominican Republic', 'nassau': 'Nassau, Bahamas', 'providenciales': 'Providenciales, Turks and Caicos',
     'panama': 'Panama City, Panama', 'santiago de chile': 'Santiago, Chile', 'sao paulo': 'Sao Paulo, Brazil' };
   function full(name) { return FULL[nm(name)] || name; }
+  function normPlace(s) { return full(place(s)); }      /* "Okap" → "Cap-Haitien, Haiti" (usable where a local var is called place) */
   function place(s) {                                   /* "Okap / Cap-Haïtien (CAP)" → "Cap-Haitien" */
     var raw = String(s || '').replace(/\([A-Z]{3}\)/, '').trim(), parts = raw.split('/').map(function (x) { return x.trim(); }).filter(Boolean);
     for (var i = 0; i < parts.length; i++) { var a = ALIAS[nm(parts[i])]; if (a) return a; }
@@ -877,6 +883,10 @@ body.lux .nmic i{background:linear-gradient(135deg,var(--champ),var(--gold))!imp
     var w = it.wants || [], place = it.destination_name || '';
     /* hotel / car dates: the days the traveller gave (Jeffery 11 Dec: "15 to 18 December" left check-out empty) */
     var hs = it.depart_date || (opts[0] ? opts[0].date : ''), he = it.return_date || (hs ? plus(hs, back || 3) : '');
+    /* Jeffery 12 Dec: "direct customers to the relevant Viator experiences based on their voice or text requests" */
+    if (place && w.indexOf('experiences') >= 0) {
+      h += '<div class="ai-opts"><button type="button" class="ai-opt" data-k="x"><span><b>🧭 ' + esc(t('aiExp') + ' ' + place) + '</b>' + (it.activity ? '<small>' + esc(it.activity) + '</small>' : '') + '</span><span class="pr">' + esc(t('aiSee')) + ' ›</span></button></div>';
+    }
     if (place && (w.indexOf('hotels') >= 0 || w.indexOf('cars') >= 0)) {
       var hd = hs ? '<small>' + esc(dayLbl(hs) + (he ? ' → ' + dayLbl(he) : '')) + '</small>' : '';
       h += '<div class="ai-opts">' + (w.indexOf('hotels') >= 0 ? '<button type="button" class="ai-opt" data-k="h"><span><b>🏨 ' + esc(t('aiHotels') + ' ' + place) + '</b>' + hd + '</span><span class="pr">' + esc(t('aiSee')) + ' ›</span></button>' : '') +
@@ -890,6 +900,7 @@ body.lux .nmic i{background:linear-gradient(135deg,var(--champ),var(--gold))!imp
     if (it.origin_iata && it.destination_iata) { var d0 = opts[0] ? opts[0].date : (it.depart_date || (it.month ? it.month + '-01' : '')); fillTrip('flights', it.origin_iata, it.destination_iata, d0, it.return_date || ((d0 && back) ? plus(d0, back) : ''), '', it.travelers, true); filled = true; }
     else if (place && w.indexOf('hotels') >= 0) { fillTrip('hotels', '', '', hs, he, place, it.travelers, true); filled = true; }
     else if (place && w.indexOf('cars') >= 0) { fillTrip('cars', '', '', hs, he, place, it.travelers, true); filled = true; }
+    else if (place && w.indexOf('experiences') >= 0) { fillTrip('exp', '', '', hs, he, place, it.travelers, true); filled = true; }
     if (filled) h += '<div class="ai-note">' + esc(t('aiFilled')) + '</div>';
     $('aiOut').innerHTML = h;
     var al = $('aiAl'); if (al) al.onclick = function () { alertSheet(it.origin_iata, it.destination_iata, it.month || today(0).slice(0, 7), opts[0] ? opts[0].price : 0); };
@@ -897,6 +908,13 @@ body.lux .nmic i{background:linear-gradient(135deg,var(--champ),var(--gold))!imp
     $('aiOut').querySelectorAll('[data-k]').forEach(function (b) {
       b.onclick = function () {
         var k = b.getAttribute('data-k'), dt = b.getAttribute('data-dt') || '', first = opts[0] ? opts[0].date : '';
+        if (k === 'x') {
+          fillTrip('exp', '', '', hs, he, place, it.travelers, true);
+          var vu = viatorUrl(((it.activity || '') + ' ' + normPlace(place)).trim(), 'toupatou-ai-exp');
+          if (vu) { openUrl(vu); beacon('viator', 'experiences'); var Hx = store.get('tp_hist', []); Hx.unshift({ at: Date.now(), cat: 'exp', s: place + (it.activity ? ' · ' + it.activity : ''), p: 'Viator', url: vu }); store.set('tp_hist', Hx.slice(0, 15)); }
+          else $('go').click();
+          return;
+        }
         if (k === 'f') fillTrip('flights', b.getAttribute('data-o'), b.getAttribute('data-d'), dt || it.depart_date || (it.month ? it.month + '-01' : ''), (dt && back) ? plus(dt, back) : (it.return_date || ''), '', it.travelers, true);
         else fillTrip(k === 'h' ? 'hotels' : 'cars', '', '', hs, he, place, it.travelers, true);
         /* Jeffery 11 Dec: "I didn't get any results from the ask" - one tap on an answer now OPENS the results */
@@ -1183,13 +1201,33 @@ body.lux .nmic i{background:linear-gradient(135deg,var(--champ),var(--gold))!imp
     return '<a class="lxp" href="' + esc(u) + '" target="_blank" rel="sponsored noopener" data-lp="vomos" data-lk="' + k + '">◆ ' + esc(t(X[1])) + ' ↗</a>';
   }
   function concUrl(k, extra) { return 'https://wa.me/' + CONC_WA + '?text=' + encodeURIComponent(t('luxConcMsg') + (k && k !== 'concierge' ? t('lx_' + k) : '') + (extra ? ' — ' + extra : '')); }
-  function luxOpts(k, extra) {
-    var P = luxPartners(k), h = '';
+  /* A Viator search with Jeffery's partner ID (pid/mcid from the console link), e.g. "Citadelle tour Cap-Haitien, Haiti".
+     Returns '' while Viator is off in the console. */
+  function viatorUrl(text, campaign) {
+    var v = PARTNERS.filter(function (p) { return p.key === 'viator'; })[0]; if (!v) return '';
+    var q; try { q = new URL(v.url).searchParams; } catch (e) { return ''; }
+    if (!q.get('pid')) return '';
+    return 'https://www.viator.com/searchResults/all?' + qs({ text: text, pid: q.get('pid'), mcid: q.get('mcid') || '', medium: q.get('medium') || 'link', campaign: campaign });
+  }
+  /* it = the AI's understanding (optional): destination + activity make the partner link precise */
+  function luxOpts(k, extra, it) {
+    var P = luxPartners(k), h = '', where = it && it.destination_name ? normPlace(it.destination_name) : '', act = it && it.activity ? it.activity : '';
+    var charter = k === 'heli' && /charter|transfer|private/i.test(act);
+    function partnerA(p) {
+      var u = luxLink(p, k);
+      if (p.key === 'viator' && (where || act)) u = viatorUrl(((act || (k === 'heli' ? 'helicopter tour' : 'VIP private tour')) + ' ' + where).trim(), 'toupatou-' + k) || u;
+      var label = p.key === 'viator' ? t('luxBook').replace('{p}', p.name) : t('luxQuote').replace('{p}', p.name);
+      return '<a class="lxp" href="' + esc(u) + '" target="_blank" rel="sponsored noopener" data-lp="' + esc(p.key) + '" data-lk="' + k + '">' + esc(p.icon || '◆') + ' ' + esc(label) + ' ↗' +
+        (p.key === 'vomos' ? '<small>' + esc(t('luxTip').replace('{p}', p.name)) + '</small>' : '') + '</a>' + vomosExtra(p, k);
+    }
+    /* Jeffery 12 Dec: "differentiate helicopter tours from private helicopter charters" */
+    var charterBlock = k === 'heli' ? '<p class="empty" style="text-align:left;margin:12px 0 0"><b>🚁 ' + esc(t('heliCharter')) + '</b><br>' + esc(t('heliCharterTxt')) + '</p>' +
+      '<a class="lxc" href="' + esc(concUrl(k, (t('heliCharter') + (extra ? ' — ' + extra : '')))) + '" target="_blank" rel="noopener" data-lc="' + k + '">💬 ' + esc(t('luxConc')) + ' ↗</a>' : '';
     if (k === 'concierge') h += '<p class="empty" style="text-align:left;margin:4px 0 6px">' + esc(t('luxConcTxt')) + '</p>';
     else if (P.length) {
-      h += '<p class="empty" style="text-align:left;margin:4px 0 2px">' + esc(t('luxPick')) + '</p>' + P.map(function (p) {
-        return '<a class="lxp" href="' + esc(luxLink(p, k)) + '" target="_blank" rel="sponsored noopener" data-lp="' + esc(p.key) + '" data-lk="' + k + '">' + esc(p.icon || '◆') + ' ' + esc(t('luxQuote').replace('{p}', p.name)) + ' ↗<small>' + esc(t('luxTip').replace('{p}', p.name)) + '</small></a>' + vomosExtra(p, k);
-      }).join('');
+      var list = (k === 'heli' ? '<p class="empty" style="text-align:left;margin:4px 0 2px"><b>🚁 ' + esc(t('heliTour')) + '</b></p>' : '<p class="empty" style="text-align:left;margin:4px 0 2px">' + esc(t('luxPick')) + '</p>') + P.map(partnerA).join('');
+      h += charter ? charterBlock + list : list + charterBlock;
+      if (k === 'heli') return h;
     } else h += '<p class="empty" style="text-align:left;margin:4px 0 6px">' + esc(t('luxNoP')) + '</p>';
     h += '<a class="lxc" href="' + esc(concUrl(k, extra)) + '" target="_blank" rel="noopener" data-lc="' + k + '">💬 ' + esc(t('luxConc')) + ' ↗</a>';
     return h;
@@ -1216,7 +1254,7 @@ body.lux .nmic i{background:linear-gradient(135deg,var(--champ),var(--gold))!imp
     if (j.reply) h += '<div class="ai-msg">' + esc(j.reply) + '</div>';
     if (j.clarify) h += '<div class="ai-msg q">' + esc(j.clarify) + '</div>';
     var what = [it.origin_iata && it.destination_iata ? it.origin_iata + ' → ' + it.destination_iata : (it.destination_name || ''), it.depart_date || '', it.travelers > 1 ? it.travelers + ' pax' : ''].filter(Boolean).join(' · ');
-    h += '<div class="ai-msg"><b>◆ ' + esc(t('lx_' + it.luxury)) + '</b>' + (what ? ' · ' + esc(what) : '') + '<br><small>' + esc(t('luxAiSee')) + '</small>' + luxOpts(it.luxury, what) + '</div>';
+    h += '<div class="ai-msg"><b>◆ ' + esc(t('lx_' + it.luxury)) + '</b>' + (what ? ' · ' + esc(what) : '') + '<br><small>' + esc(t('luxAiSee')) + '</small>' + luxOpts(it.luxury, [what, it.activity].filter(Boolean).join(' · '), it) + '</div>';
     $('aiOut').innerHTML = h; bindLux($('aiOut'));
     if (AI.speak) speakText([j.reply, j.clarify].filter(Boolean).join(' '));
   }
