@@ -481,6 +481,8 @@ body.lux .nmic i{background:linear-gradient(135deg,var(--champ),var(--gold))!imp
     heliTour: { ht: 'Tou an elikoptè', en: 'Helicopter tours', fr: 'Tours en hélicoptère', es: 'Tours en helicóptero', pt: 'Passeios de helicóptero' },
     heliCharter: { ht: 'Charter elikoptè prive', en: 'Private helicopter charter', fr: 'Hélicoptère privé (charter)', es: 'Chárter privado en helicóptero', pt: 'Fretamento privado de helicóptero' },
     heliCharterTxt: { ht: 'Sou demann: konsyèj nou an kontakte operatè yo pou ou.', en: 'On request: our concierge contacts the operators for you.', fr: 'Sur demande : notre concierge contacte les opérateurs pour vous.', es: 'Bajo pedido: nuestro conserje contacta a los operadores por ti.', pt: 'Sob consulta: nosso concierge contata os operadores para você.' },
+    preTL: { ht: 'Tikè Lakay: {d} ak dat evènman an deja ranpli. Chwazi sa w bezwen.', en: 'From Tikè Lakay: {d} and the event dates are filled in. Choose what you need.', fr: 'Depuis Tikè Lakay : {d} et les dates de l’événement sont remplies. Choisissez ce qu’il vous faut.', es: 'Desde Tikè Lakay: {d} y las fechas del evento ya están puestas. Elige lo que necesitas.', pt: 'Do Tikè Lakay: {d} e as datas do evento já estão preenchidas. Escolha o que precisa.' },
+    backTL: { ht: '← Tounen sou Tikè Lakay', en: '← Back to Tikè Lakay', fr: '← Retour à Tikè Lakay', es: '← Volver a Tikè Lakay', pt: '← Voltar ao Tikè Lakay' },
     viHT: { ht: 'Eksperyans ayisyen (Viator)', en: 'Haitian experiences (Viator)', fr: 'Expériences haïtiennes (Viator)', es: 'Experiencias haitianas (Viator)', pt: 'Experiências haitianas (Viator)' },
     luxEmpty: { ht: 'Vòl "empty leg" (pi bon mache) sou VOMOS', en: 'Empty-leg deals (discounted) on VOMOS', fr: 'Vols « empty leg » (à prix réduit) sur VOMOS', es: 'Vuelos «empty leg» (con descuento) en VOMOS', pt: 'Voos "empty leg" (com desconto) na VOMOS' },
     luxChauf: { ht: 'Chofè prive sou VOMOS', en: 'Private chauffeur on VOMOS', fr: 'Chauffeur privé sur VOMOS', es: 'Chofer privado en VOMOS', pt: 'Motorista particular na VOMOS' },
@@ -1285,6 +1287,41 @@ body.lux .nmic i{background:linear-gradient(135deg,var(--champ),var(--gold))!imp
   $('lang').onchange = function () { keep(); LANG = this.value; try { localStorage.setItem('tp_lang', LANG); } catch (e) {} applyLang(); };
   applyLang();
   (function () { var m = /[?&]mode=lux\b/.test(location.search) || location.hash === '#luxury' ? 'lux' : ''; if (!m) { try { m = localStorage.getItem('tp_mode') || 'travel'; } catch (e) { m = 'travel'; } } setMode(m, true); })();
+  /* Tikè Lakay → TouPaTou (Jeffery 12 Dec: "automatically passing the event destination and dates whenever possible").
+     ?go=flights|hotels|cars|exp|lux &to=<city> &start=&end=YYYY-MM-DD &adults= &from=tikelakay */
+  var CITYAIR = { 'port au prince': 'PAP', 'potoprens': 'PAP', 'cap haitien': 'CAP', 'okap': 'CAP', 'jacmel': 'JAK', 'les cayes': 'CYA', 'miami': 'MIA', 'fort lauderdale': 'FLL',
+    'new york': 'JFK', 'brooklyn': 'JFK', 'queens': 'JFK', 'newark': 'EWR', 'boston': 'BOS', 'orlando': 'MCO', 'montreal': 'YUL', 'paris': 'CDG', 'santo domingo': 'SDQ',
+    'punta cana': 'PUJ', 'gonaives': 'CAP', 'milot': 'CAP', 'ouanaminthe': 'CAP', 'fort liberte': 'CAP', 'hinche': 'PAP', 'saint marc': 'PAP', 'leogane': 'PAP', 'miragoane': 'PAP',
+    'petion ville': 'PAP', 'delmas': 'PAP', 'jeremie': 'JEE', 'port de paix': 'PAX', 'haiti': 'CAP', 'ayiti': 'CAP', 'atlanta': 'ATL', 'chicago': 'ORD', 'philadelphia': 'PHL', 'washington': 'IAD', 'houston': 'IAH', 'los angeles': 'LAX', 'nassau': 'NAS', 'west palm beach': 'PBI', 'tampa': 'TPA' };
+  function cityAirport(name) {
+    var n = nm(name); if (!n) return '';
+    var k = Object.keys(CITYAIR).filter(function (c) { return n.indexOf(c) >= 0; })[0]; if (k) return CITYAIR[k];
+    var a = AIRPORTS.filter(function (x) { return nm(x).indexOf(n) >= 0; })[0]; return a ? code(a) : '';
+  }
+  (function prefillFromLink() {
+    var u; try { u = new URLSearchParams(location.search); } catch (e) { return; }
+    if (u.get('from') === 'tikelakay') { try { sessionStorage.setItem('tp_back', 'tikelakay'); } catch (e) {} }
+    var back = ''; try { back = sessionStorage.getItem('tp_back') || ''; } catch (e) {}
+    if (back === 'tikelakay' && !$('backTL')) {
+      var a = document.createElement('a'); a.id = 'backTL'; a.href = 'https://tikelakay.com/'; a.setAttribute('data-t', 'backTL'); a.textContent = t('backTL');
+      a.style.cssText = 'display:inline-block;margin:10px 0 0;font-weight:800;font-size:.86rem;color:var(--blue);text-decoration:underline';
+      var m = document.querySelector('main.wrap'); if (m) m.insertBefore(a, m.firstChild);
+    }
+    var go = u.get('go'); if (!go) return;
+    var to = String(u.get('to') || '').slice(0, 80), D = /^20\d\d-\d\d-\d\d$/, td = today(0);
+    var st = D.test(u.get('start') || '') && u.get('start') >= td ? u.get('start') : '', en = D.test(u.get('end') || '') && u.get('end') > (st || td) ? u.get('end') : '';
+    var ad = Math.min(9, Math.max(0, parseInt(u.get('adults'), 10) || 0));
+    if (go === 'lux') { setMode('lux', true); setTimeout(function () { $('luxe').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 300); return; }
+    if (['flights', 'hotels', 'cars', 'exp'].indexOf(go) < 0) return;
+    setMode('travel', true);
+    if (go === 'flights') {
+      var ap = cityAirport(to);
+      fillTrip('flights', '', ap, st, en, '', ad || 0, false);
+      if (!ap && to) { var P = store.get('tp_last', {}); P.to = to; store.set('tp_last', P); drawForm(); }
+      setTimeout(function () { var f = $('fFrom'); if (f && !f.value) { try { f.focus({ preventScroll: true }); } catch (e) {} } }, 500);
+    } else fillTrip(go, '', '', st, en, to, ad || 0, false);
+    if (to) toast(t('preTL').replace('{d}', to));
+  })();
   openAlertLink();
   /* approved partners from Jennifer's console (same list as Tikè Lakay; only ON + with a link) */
   fetch(API + '/api/partners?site=toupatou').then(function (r) { return r.json(); }).then(function (d) {
