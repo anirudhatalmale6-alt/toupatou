@@ -653,7 +653,10 @@ body.lux .nmic i{background:linear-gradient(135deg,var(--champ),var(--gold))!imp
   }
   function nm(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
   /* Kreyòl / French names → the name the providers know (otherwise "Pòtoprens" may land on the wrong city) */
-  var ALIAS = { 'potoprens': 'Port-au-Prince', 'port au prince': 'Port-au-Prince', 'pap': 'Port-au-Prince', 'okap': 'Cap-Haitien', 'cap haitien': 'Cap-Haitien', 'okap cap haitien': 'Cap-Haitien', 'kap ayisyen': 'Cap-Haitien',
+  var ALIAS = { /* other-language names the AI may return (12 Dec: "Nova York") */
+    'mayami': 'Miami', 'nova york': 'New York', 'nova iorque': 'New York', 'nueva york': 'New York', 'nouvelle york': 'New York', 'nouyok': 'New York', 'londres': 'London',
+    'puerto principe': 'Port-au-Prince', 'porto principe': 'Port-au-Prince', 'filadelfia': 'Philadelphia', 'monreyal': 'Montreal', 'pari': 'Paris',
+    'potoprens': 'Port-au-Prince', 'port au prince': 'Port-au-Prince', 'pap': 'Port-au-Prince', 'okap': 'Cap-Haitien', 'cap haitien': 'Cap-Haitien', 'okap cap haitien': 'Cap-Haitien', 'kap ayisyen': 'Cap-Haitien',
     'jakmel': 'Jacmel', 'jakmel jacmel': 'Jacmel', 'jacmel': 'Jacmel', 'okay': 'Les Cayes', 'okay les cayes': 'Les Cayes', 'les cayes': 'Les Cayes', 'jeremi': 'Jeremie', 'jeremi jeremie': 'Jeremie', 'jeremie': 'Jeremie',
     'podepe': 'Port-de-Paix', 'podepe port de paix': 'Port-de-Paix', 'port de paix': 'Port-de-Paix', 'ayiti': 'Haiti', 'lakay': 'Haiti', 'haiti': 'Haiti', 'petyonvil': 'Petion-Ville', 'petion ville': 'Petion-Ville',
     'gonayiv': 'Gonaives', 'senmak': 'Saint-Marc', 'labadi': 'Labadee', 'leogan': 'Leogane', 'miragwan': 'Miragoane', 'fodlibete': 'Fort-Liberte', 'kenskoff': 'Kenscoff', 'kenskof': 'Kenscoff',
