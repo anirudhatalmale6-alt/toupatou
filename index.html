@@ -1185,7 +1185,10 @@ body.lux .nmic i{background:linear-gradient(135deg,var(--champ),var(--gold))!imp
   function goTransfers() {
     if (!GO_TR || !PLOADED) return;
     drawTransfers(); var sct = $('transfers'); GO_TR.done = true;
-    if (sct && !sct.hidden) setTimeout(function () { sct.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 250);
+    if (!sct || sct.hidden) return;
+    /* the Viator widget and photos above load later and push the section down: re-align a few times, stop as soon as the visitor scrolls */
+    var mine = true; ['touchstart', 'wheel', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function () { mine = false; }, { once: true, passive: true }); });
+    [250, 1200, 2500, 4500].forEach(function (ms, i) { setTimeout(function () { if (mine && Math.abs(sct.getBoundingClientRect().top) > 40) sct.scrollIntoView({ behavior: i ? 'auto' : 'smooth', block: 'start' }); }, ms); });
   }
   function drawPartners() {
     var TP = travelPartners();
