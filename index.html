@@ -174,6 +174,7 @@ html,body{overflow-x:hidden}
 @media(min-width:760px){.pgrid{grid-template-columns:repeat(4,1fr)}}
 .pc{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
 .pc i{font-style:normal;font-size:1.5rem;width:42px;height:42px;border-radius:12px;background:#F1F4FA;display:grid;place-items:center;flex:none}
+.pc i.lg{width:96px;background:#fff;border:1px solid #E6EAF2}.pc i.lg img{max-width:86px;max-height:30px;object-fit:contain}
 .pc b{display:block;font-size:.9rem;color:var(--ink)}.pc small{color:var(--light);font-size:.74rem}
 .disc{font-size:.74rem;color:var(--light);margin-top:10px;line-height:1.45}
 .eco{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
@@ -1162,25 +1163,35 @@ body.lux .nmic i{background:linear-gradient(135deg,var(--champ),var(--gold))!imp
   function drawSvc() { $('svc').innerHTML = [['heli', 'heli'], ['bus', 'bus'], ['boat', 'boat']].map(function (s) { return '<div>' + IC[s[0]] + esc(t(s[1])) + '<br><em>' + esc(t('soonB')) + '</em></div>'; }).join(''); }
   function travelPartners() { return PARTNERS.filter(function (p) { return (p.categories || []).some(function (c) { return c.indexOf('lux_') !== 0 && c !== 'transfers'; }); }); }
   /* Airport transfers: MsouWout (Haiti) first, then every transfer partner switched ON in the console */
+  /* 13 Dec: the partner's official logo (console "Logo" field) instead of the generic icon */
+  function pIcon(p, dflt) { return p.logo ? '<i class="lg"><img src="' + esc(p.logo) + '" alt="' + esc(p.name) + '" loading="lazy"></i>' : '<i>' + esc(p.icon || dflt) + '</i>'; }
   function transferPartners() { return PARTNERS.filter(function (p) { return (p.categories || []).indexOf('transfers') >= 0 && p.url; }); }
   function trCards(haitiFirst) {
     var h = '<a class="pc" href="https://msouwout.com/?from=toupatou" data-msw="1"><i>🇭🇹</i><span><b>' + esc(t('trHT')) + '</b><small>' + esc(t('trHTs')) + ' ↗</small></span></a>';
     var others = transferPartners().map(function (p) {
-      return '<a class="pc" href="' + esc(p.url) + '" target="_blank" rel="sponsored noopener" data-tr="' + esc(p.key) + '"><i>' + esc(p.icon || '🚖') + '</i><span><b>' + esc(p.name) + '</b><small>' + esc(t('trBook').replace('{p}', p.name)) + ' ↗</small></span></a>';
+      return '<a class="pc" href="' + esc(p.url) + '" target="_blank" rel="sponsored noopener" data-tr="' + esc(p.key) + '">' + pIcon(p, '🚖') + '<span><b>' + esc(p.name) + '</b><small>' + esc(t('trBook').replace('{p}', p.name)) + ' ↗</small></span></a>';
     }).join('');
     return haitiFirst === false ? others + h : h + others;
   }
   function bindTr(root) { root.querySelectorAll('[data-tr]').forEach(function (a) { a.addEventListener('click', function () { beacon(a.getAttribute('data-tr'), 'transfers'); }); }); }
+  var GO_TR = null;          /* ?go=transfers&to=City (Tike Lakay "Airport transfers"): open on this section once partners are in */
   function drawTransfers() {
     var box = $('trGrid'); if (!box) return;
     var n = transferPartners().length; $('transfers').hidden = !n; if (!n) return;
-    box.innerHTML = trCards(); bindTr(box);
+    var to = GO_TR && GO_TR.to, inHT = to && /ayiti|haiti|port-au-prince|potoprens|okap|cap-ha|gona[iï]v|jakm|jacmel|cayes|okay|j[eé]r[eé]mi|hinche|saint-marc|sen mak|petion|p[eé]tyonvil/i.test(normPlace(to));
+    box.innerHTML = trCards(to ? inHT : true); bindTr(box);
+    $('transfers').querySelector('.sec-h').textContent = t('trT') + (to ? ' · ' + to : '');
+  }
+  function goTransfers() {
+    if (!GO_TR || !PLOADED) return;
+    drawTransfers(); var sct = $('transfers'); GO_TR.done = true;
+    if (sct && !sct.hidden) setTimeout(function () { sct.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 250);
   }
   function drawPartners() {
     var TP = travelPartners();
     $('partners').hidden = !TP.length;
     $('pgrid').innerHTML = TP.map(function (p) {
-      return '<a class="pc" href="' + esc(p.url) + '" target="_blank" rel="sponsored noopener" data-p="' + esc(p.key) + '"><i>' + esc(p.icon || '🔗') + '</i><span><b>' + esc(p.name) + '</b><small>' + esc(t('on')) + ' ' + esc(p.name) + ' ↗</small></span></a>';
+      return '<a class="pc" href="' + esc(p.url) + '" target="_blank" rel="sponsored noopener" data-p="' + esc(p.key) + '">' + pIcon(p, '🔗') + '<span><b>' + esc(p.name) + '</b><small>' + esc(t('on')) + ' ' + esc(p.name) + ' ↗</small></span></a>';
     }).join('');
     /* a partner that powers our searches (Expedia): its card opens OUR search for its first category, not its fixed link */
     document.querySelectorAll('#pgrid [data-p]').forEach(function (a) {
@@ -1349,6 +1360,7 @@ body.lux .nmic i{background:linear-gradient(135deg,var(--champ),var(--gold))!imp
     var st = D.test(u.get('start') || '') && u.get('start') >= td ? u.get('start') : '', en = D.test(u.get('end') || '') && u.get('end') > (st || td) ? u.get('end') : '';
     var ad = Math.min(9, Math.max(0, parseInt(u.get('adults'), 10) || 0));
     if (go === 'lux') { setMode('lux', true); setTimeout(function () { $('luxe').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 300); return; }
+    if (go === 'transfers') { setMode('travel', true); GO_TR = { to: to }; goTransfers(); return; }
     if (['flights', 'hotels', 'cars', 'exp'].indexOf(go) < 0) return;
     setMode('travel', true);
     if (go === 'flights') {
@@ -1362,7 +1374,7 @@ body.lux .nmic i{background:linear-gradient(135deg,var(--champ),var(--gold))!imp
   openAlertLink();
   /* approved partners from Jennifer's console (same list as Tikè Lakay; only ON + with a link) */
   fetch(API + '/api/partners?site=toupatou').then(function (r) { return r.json(); }).then(function (d) {
-    PARTNERS = (d && d.partners) || []; PLOADED = true; keep(); drawForm(); drawPartners(); drawLux(); drawViator(); drawTransfers();
+    PARTNERS = (d && d.partners) || []; PLOADED = true; keep(); drawForm(); drawPartners(); drawLux(); drawViator(); drawTransfers(); if (GO_TR && !GO_TR.done) goTransfers();
   }).catch(function () { PLOADED = true; drawLux(); });
   if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
 })();
