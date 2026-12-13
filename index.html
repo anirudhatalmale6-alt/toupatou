@@ -308,6 +308,13 @@ body.lux .nmic i{background:linear-gradient(135deg,var(--champ),var(--gold))!imp
     <div id="viHT" hidden style="margin-top:14px"><h3 class="sec-h" style="font-size:1.05rem" data-t="viHT">Eksperyans an Ayiti</h3><div id="viHTw"></div></div>
   </section>
 
+  <!-- Airport transfers (Jeffery 13 Dec): Travelpayouts transfer partners switched ON in the console; MsouWout first for Haiti -->
+  <section class="sec tv" id="transfers" hidden>
+    <h2 class="sec-h" data-t="trT">Transfè ayewopò</h2>
+    <p class="sub" data-t="trSub">Yon chofè k ap tann ou nan ayewopò a, ak pri fiks davans.</p>
+    <div class="pgrid" id="trGrid"></div>
+  </section>
+
   <!-- approved partners (Jennifer switches them ON); hidden while none -->
   <section class="sec tv" id="partners" hidden>
     <h2 class="sec-h" data-t="ptn">Patnè vwayaj</h2>
@@ -485,6 +492,12 @@ body.lux .nmic i{background:linear-gradient(135deg,var(--champ),var(--gold))!imp
     heliCharterTxt: { ht: 'Sou demann: konsyèj nou an kontakte operatè yo pou ou.', en: 'On request: our concierge contacts the operators for you.', fr: 'Sur demande : notre concierge contacte les opérateurs pour vous.', es: 'Bajo pedido: nuestro conserje contacta a los operadores por ti.', pt: 'Sob consulta: nosso concierge contata os operadores para você.' },
     preTL: { ht: 'Tikè Lakay: {d} ak dat evènman an deja ranpli. Chwazi sa w bezwen.', en: 'From Tikè Lakay: {d} and the event dates are filled in. Choose what you need.', fr: 'Depuis Tikè Lakay : {d} et les dates de l’événement sont remplies. Choisissez ce qu’il vous faut.', es: 'Desde Tikè Lakay: {d} y las fechas del evento ya están puestas. Elige lo que necesitas.', pt: 'Do Tikè Lakay: {d} e as datas do evento já estão preenchidas. Escolha o que precisa.' },
     backTL: { ht: '← Tounen sou Tikè Lakay', en: '← Back to Tikè Lakay', fr: '← Retour à Tikè Lakay', es: '← Volver a Tikè Lakay', pt: '← Voltar ao Tikè Lakay' },
+    trT: { ht: 'Transfè ayewopò', en: 'Airport transfers', fr: 'Transferts aéroport', es: 'Traslados al aeropuerto', pt: 'Transfers do aeroporto' },
+    trSub: { ht: 'Yon chofè k ap tann ou nan ayewopò a, ak pri fiks davans.', en: 'A driver waiting for you at the airport, with a fixed price in advance.', fr: 'Un chauffeur vous attend à l’aéroport, avec un prix fixe à l’avance.', es: 'Un conductor te espera en el aeropuerto, con precio fijo por adelantado.', pt: 'Um motorista espera você no aeroporto, com preço fixo antecipado.' },
+    trHT: { ht: 'Ann Ayiti: MsouWout', en: 'In Haiti: MsouWout', fr: 'En Haïti : MsouWout', es: 'En Haití: MsouWout', pt: 'No Haiti: MsouWout' },
+    trHTs: { ht: 'Kous an sekirite, ak chofè lokal', en: 'Safe rides with local drivers', fr: 'Trajets sûrs avec des chauffeurs locaux', es: 'Viajes seguros con choferes locales', pt: 'Corridas seguras com motoristas locais' },
+    trBook: { ht: 'Rezève sou {p}', en: 'Book on {p}', fr: 'Réserver sur {p}', es: 'Reservar en {p}', pt: 'Reservar na {p}' },
+    aiTr: { ht: 'Transfè pou', en: 'Transfers for', fr: 'Transferts pour', es: 'Traslados para', pt: 'Transfers para' },
     viHT: { ht: 'Eksperyans ayisyen (Viator)', en: 'Haitian experiences (Viator)', fr: 'Expériences haïtiennes (Viator)', es: 'Experiencias haitianas (Viator)', pt: 'Experiências haitianas (Viator)' },
     luxEmpty: { ht: 'Vòl "empty leg" (pi bon mache) sou VOMOS', en: 'Empty-leg deals (discounted) on VOMOS', fr: 'Vols « empty leg » (à prix réduit) sur VOMOS', es: 'Vuelos «empty leg» (con descuento) en VOMOS', pt: 'Voos "empty leg" (com desconto) na VOMOS' },
     luxChauf: { ht: 'Chofè prive sou VOMOS', en: 'Private chauffeur on VOMOS', fr: 'Chauffeur privé sur VOMOS', es: 'Chofer privado en VOMOS', pt: 'Motorista particular na VOMOS' },
@@ -890,6 +903,11 @@ body.lux .nmic i{background:linear-gradient(135deg,var(--champ),var(--gold))!imp
     var w = it.wants || [], place = it.destination_name || '';
     /* hotel / car dates: the days the traveller gave (Jeffery 11 Dec: "15 to 18 December" left check-out empty) */
     var hs = it.depart_date || (opts[0] ? opts[0].date : ''), he = it.return_date || (hs ? plus(hs, back || 3) : '');
+    /* Jeffery 13 Dec: transfer requests -> the transfer partners (MsouWout first when the place is in Haiti) */
+    if (w.indexOf('transfers') >= 0 && transferPartners().length) {
+      var inHT = /haiti|ayiti|ha[iï]ti/i.test(normPlace(place || '')) || ['PAP', 'CAP', 'JAK', 'CYA', 'JEE', 'PAX'].indexOf(it.destination_iata) >= 0;
+      h += '<div class="ai-msg"><b>🚖 ' + esc(t('aiTr') + ' ' + (place || it.destination_iata || '')) + '</b><div class="pgrid" style="margin-top:8px">' + trCards(inHT) + '</div></div>';
+    }
     /* Jeffery 12 Dec: "direct customers to the relevant Viator experiences based on their voice or text requests" */
     if (place && w.indexOf('experiences') >= 0) {
       h += '<div class="ai-opts"><button type="button" class="ai-opt" data-k="x"><span><b>🧭 ' + esc(t('aiExp') + ' ' + place) + '</b>' + (it.activity ? '<small>' + esc(it.activity) + '</small>' : '') + '</span><span class="pr">' + esc(t('aiSee')) + ' ›</span></button></div>';
@@ -909,7 +927,7 @@ body.lux .nmic i{background:linear-gradient(135deg,var(--champ),var(--gold))!imp
     else if (place && w.indexOf('cars') >= 0) { fillTrip('cars', '', '', hs, he, place, it.travelers, true); filled = true; }
     else if (place && w.indexOf('experiences') >= 0) { fillTrip('exp', '', '', hs, he, place, it.travelers, true); filled = true; }
     if (filled) h += '<div class="ai-note">' + esc(t('aiFilled')) + '</div>';
-    $('aiOut').innerHTML = h;
+    $('aiOut').innerHTML = h; bindTr($('aiOut'));
     var al = $('aiAl'); if (al) al.onclick = function () { alertSheet(it.origin_iata, it.destination_iata, it.month || today(0).slice(0, 7), opts[0] ? opts[0].price : 0); };
     if (AI.speak) speakText([j.reply, j.clarify].filter(Boolean).join(' '));
     $('aiOut').querySelectorAll('[data-k]').forEach(function (b) {
@@ -1142,7 +1160,22 @@ body.lux .nmic i{background:linear-gradient(135deg,var(--champ),var(--gold))!imp
     setTimeout(function () { var w = $('viHTw'); if (!w || w.offsetHeight < 60) box.hidden = true; }, 12000);
   }
   function drawSvc() { $('svc').innerHTML = [['heli', 'heli'], ['bus', 'bus'], ['boat', 'boat']].map(function (s) { return '<div>' + IC[s[0]] + esc(t(s[1])) + '<br><em>' + esc(t('soonB')) + '</em></div>'; }).join(''); }
-  function travelPartners() { return PARTNERS.filter(function (p) { return (p.categories || []).some(function (c) { return c.indexOf('lux_') !== 0; }); }); }
+  function travelPartners() { return PARTNERS.filter(function (p) { return (p.categories || []).some(function (c) { return c.indexOf('lux_') !== 0 && c !== 'transfers'; }); }); }
+  /* Airport transfers: MsouWout (Haiti) first, then every transfer partner switched ON in the console */
+  function transferPartners() { return PARTNERS.filter(function (p) { return (p.categories || []).indexOf('transfers') >= 0 && p.url; }); }
+  function trCards(haitiFirst) {
+    var h = '<a class="pc" href="https://msouwout.com/?from=toupatou" data-msw="1"><i>🇭🇹</i><span><b>' + esc(t('trHT')) + '</b><small>' + esc(t('trHTs')) + ' ↗</small></span></a>';
+    var others = transferPartners().map(function (p) {
+      return '<a class="pc" href="' + esc(p.url) + '" target="_blank" rel="sponsored noopener" data-tr="' + esc(p.key) + '"><i>' + esc(p.icon || '🚖') + '</i><span><b>' + esc(p.name) + '</b><small>' + esc(t('trBook').replace('{p}', p.name)) + ' ↗</small></span></a>';
+    }).join('');
+    return haitiFirst === false ? others + h : h + others;
+  }
+  function bindTr(root) { root.querySelectorAll('[data-tr]').forEach(function (a) { a.addEventListener('click', function () { beacon(a.getAttribute('data-tr'), 'transfers'); }); }); }
+  function drawTransfers() {
+    var box = $('trGrid'); if (!box) return;
+    var n = transferPartners().length; $('transfers').hidden = !n; if (!n) return;
+    box.innerHTML = trCards(); bindTr(box);
+  }
   function drawPartners() {
     var TP = travelPartners();
     $('partners').hidden = !TP.length;
@@ -1286,7 +1319,7 @@ body.lux .nmic i{background:linear-gradient(135deg,var(--champ),var(--gold))!imp
   function applyLang() {
     document.documentElement.lang = LANG;
     document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t(el.getAttribute('data-t')); });
-    $('lang').value = LANG; drawTabs(); drawForm(); drawDests(); drawSvc(); drawPartners(); drawAiIntro(); drawLux();
+    $('lang').value = LANG; drawTabs(); drawForm(); drawDests(); drawSvc(); drawPartners(); drawAiIntro(); drawLux(); drawTransfers();
   }
   $('lang').onchange = function () { keep(); LANG = this.value; try { localStorage.setItem('tp_lang', LANG); } catch (e) {} applyLang(); };
   applyLang();
@@ -1329,7 +1362,7 @@ body.lux .nmic i{background:linear-gradient(135deg,var(--champ),var(--gold))!imp
   openAlertLink();
   /* approved partners from Jennifer's console (same list as Tikè Lakay; only ON + with a link) */
   fetch(API + '/api/partners?site=toupatou').then(function (r) { return r.json(); }).then(function (d) {
-    PARTNERS = (d && d.partners) || []; PLOADED = true; keep(); drawForm(); drawPartners(); drawLux(); drawViator();
+    PARTNERS = (d && d.partners) || []; PLOADED = true; keep(); drawForm(); drawPartners(); drawLux(); drawViator(); drawTransfers();
   }).catch(function () { PLOADED = true; drawLux(); });
   if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
 })();
