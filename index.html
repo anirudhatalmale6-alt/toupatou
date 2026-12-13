@@ -206,7 +206,9 @@ footer b{color:#fff;font-size:1.05rem}footer .links{display:flex;flex-wrap:wrap;
 .mode button[data-mode="lux"]{color:#8A6A2F;border-color:#E3CF9F}
 .mode button[data-mode="lux"].on{background:linear-gradient(135deg,var(--champ),var(--gold));border-color:var(--gold);color:var(--night);box-shadow:0 8px 22px -10px rgba(201,169,110,.9)}
 body.lux{background:var(--night);color:#ECE6D6}
-body.lux .hdr{background:radial-gradient(120% 140% at 20% 0%,#1A2350 0%,var(--midnight) 55%,var(--night) 100%)}
+body.lux .hdr{background:#0F0E1A}
+body.lux .brand img{-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent),linear-gradient(to right,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to bottom,#000 80%,transparent),linear-gradient(to right,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
 body.lux .tv{display:none!important}
 body.lux .mode button[data-mode="travel"]{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.14);color:#C9C3B4}
 body.lux .aihero{background:linear-gradient(180deg,rgba(5,7,15,.80) 0%,rgba(5,7,15,.48) 45%,rgba(10,18,48,.92) 100%),url(assets/lux-hero.webp) center/cover;border:1px solid rgba(201,169,110,.35);box-shadow:0 24px 50px -28px rgba(0,0,0,.9)}
@@ -1271,6 +1273,8 @@ body.lux .nmic i{background:linear-gradient(135deg,var(--champ),var(--gold))!imp
     document.querySelectorAll('#mode [data-mode]').forEach(function (b) { var on = b.getAttribute('data-mode') === MODE; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
     $('aiH1').setAttribute('data-t', L ? 'luxMsg' : 'aiMsg'); $('aiSlogan').setAttribute('data-t', L ? 'luxSlogan' : 'slogan'); $('aiBadgeT').setAttribute('data-t', L ? 'luxBadge' : 'aiT');
     $('aiIco').textContent = L ? '◆' : '✨';
+    /* Jeffery 13 Dec: the gold TouPaTou logo for the luxury page */
+    var bi = document.querySelector('.brand img'); if (bi) { var src = L ? 'assets/toupatou-logo-lux.webp' : 'assets/toupatou-logo-v3.webp'; if (bi.getAttribute('src') !== src) { bi.setAttribute('src', src); bi.setAttribute('width', L ? '365' : '437'); } }
     ['aiH1', 'aiSlogan', 'aiBadgeT'].forEach(function (id) { $(id).textContent = t($(id).getAttribute('data-t')); });
     var nl = document.querySelector('.bnav a[href="#search"], .bnav a[href="#luxe"]'); if (nl) nl.setAttribute('href', L ? '#luxe' : '#search');
     document.querySelector('meta[name="theme-color"]') && document.querySelector('meta[name="theme-color"]').setAttribute('content', L ? '#05070F' : '#0B1F5C');
